@@ -397,15 +397,14 @@
     /* Keep Tumblr's own LikeButton/ReblogButton visible and clickable.
        The official Tumblr theme outputs these controls directly rather than
        hiding them beneath decorative SVG overlays. */
-    .post-action.native-tumblr-action { width:24px; min-width:24px; height:24px; min-height:24px; display:inline-flex; align-items:center; justify-content:center; overflow:visible; }
-    .native-tumblr-action iframe,
-    .native-tumblr-action .like_button,
-    .native-tumblr-action .reblog_button { display:block !important; width:22px !important; height:22px !important; min-width:22px !important; min-height:22px !important; margin:0 !important; border:0 !important; vertical-align:middle !important; }
-    .native-tumblr-action a { display:inline-flex; align-items:center; justify-content:center; }
-    .native-tumblr-action svg { display:block; width:20px; height:20px; }
-    html[data-theme="light"] .native-tumblr-action iframe { filter:invert(1); }
-    .post-actions .post-action { flex:0 0 auto; }
-    .post-actions .notes { white-space:nowrap; }
+     .post-actions .native-tumblr-action { display:inline-flex !important; flex:0 0 26px; align-items:center; justify-content:center; width:26px; min-width:26px; height:26px; min-height:26px; margin:0; padding:0; overflow:visible; opacity:1; visibility:visible; }
+     .native-tumblr-action .like_button,
+     .native-tumblr-action .reblog_button { display:inline-flex !important; align-items:center; justify-content:center; width:26px !important; min-width:26px !important; height:26px !important; min-height:26px !important; margin:0 !important; padding:0 !important; border:0 !important; opacity:1 !important; visibility:visible !important; }
+     .native-tumblr-action iframe { display:block !important; width:26px !important; min-width:26px !important; height:26px !important; min-height:26px !important; margin:0 !important; padding:0 !important; border:0 !important; opacity:1 !important; visibility:visible !important; pointer-events:auto !important; }
+     .native-tumblr-action a { display:inline-flex !important; align-items:center; justify-content:center; width:26px; height:26px; }
+     .native-tumblr-action svg { display:block; width:22px; height:22px; }
+     html[data-theme="light"] .native-tumblr-action iframe { filter:invert(1); }
+     .post-actions > .post-action { flex:0 0 auto; }
     .chat-lines { margin:0; padding:0; list-style:none; }
     .chat-lines li { padding:8px 0; border-top:1px solid var(--soft-line); }
     .chat-lines li:first-child { border-top:0; }
