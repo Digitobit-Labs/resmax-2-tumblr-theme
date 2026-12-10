@@ -75,8 +75,14 @@
       --shadow: 0 16px 40px rgba(0,0,0,.16);
       --header-bg: rgba(16,17,20,.84);
       --control-bg: rgba(255,255,255,.055);
+      --accent-soft-3: rgba(240,68,75,.03);
+      --accent-soft-9: rgba(240,68,75,.09);
+      --accent-soft-12: rgba(240,68,75,.12);
+      --accent-soft-13: rgba(240,68,75,.13);
+      --accent-soft-24: rgba(240,68,75,.24);
+      --accent-soft-35: rgba(240,68,75,.35);
       --tag-bg: rgba(240,68,75,.12);
-      --tag-text: #ff777c;
+      --tag-text: var(--accent);
     }
     html[data-theme="light"] {
       color-scheme: light;
@@ -90,8 +96,8 @@
       --shadow: 0 14px 34px rgba(30,32,40,.07);
       --header-bg: rgba(244,243,240,.88);
       --control-bg: rgba(20,22,28,.045);
-      --tag-bg: rgba(220,48,57,.09);
-      --tag-text: #cf303a;
+      --tag-bg: color-mix(in srgb, var(--accent) 14%, transparent);
+      --tag-text: var(--accent);
     }
     @media (prefers-color-scheme: light) {
       html:not([data-theme="dark"]) {
@@ -105,8 +111,20 @@
         --shadow: 0 14px 34px rgba(30,32,40,.07);
         --header-bg: rgba(244,243,240,.88);
         --control-bg: rgba(20,22,28,.045);
-        --tag-bg: rgba(220,48,57,.09);
-        --tag-text: #cf303a;
+        --tag-bg: color-mix(in srgb, var(--accent) 14%, transparent);
+        --tag-text: var(--accent);
+      }
+    }
+    @supports (color: color-mix(in srgb, #000 10%, transparent)) {
+      :root {
+        --accent-soft-3: color-mix(in srgb, var(--accent) 3%, transparent);
+        --accent-soft-9: color-mix(in srgb, var(--accent) 9%, transparent);
+        --accent-soft-12: color-mix(in srgb, var(--accent) 12%, transparent);
+        --accent-soft-13: color-mix(in srgb, var(--accent) 13%, transparent);
+        --accent-soft-24: color-mix(in srgb, var(--accent) 24%, transparent);
+        --accent-soft-35: color-mix(in srgb, var(--accent) 35%, transparent);
+        --tag-bg: color-mix(in srgb, var(--accent) 14%, transparent);
+        --tag-text: var(--accent);
       }
     }
     *, *::before, *::after { box-sizing: border-box; }
@@ -152,11 +170,11 @@
     .nav-link { min-height: 42px; display: flex; align-items: center; gap: 12px; padding: 0 13px; border-radius: 9px; color: var(--muted); font-size: 13px; font-weight: 600; transition: .18s ease; }
     .nav-link svg { width: 17px; height: 17px; flex: 0 0 17px; }
     .nav-link:hover { background: var(--control-bg); color: var(--text); }
-    .nav-link.is-current { background: linear-gradient(100deg, rgba(240,68,75,.24), rgba(240,68,75,.09)); color: var(--text); }
+    .nav-link.is-current { background: linear-gradient(100deg, var(--accent-soft-24), var(--accent-soft-9)); color: var(--text); }
     .nav-link.is-current svg { color: var(--accent); }
     .search-form { position: relative; margin-top: 20px; }
     .search-form input { width: 100%; height: 43px; padding: 0 14px 0 40px; outline: none; color: var(--text); background: var(--control-bg); border: 1px solid var(--line); border-radius: 9px; }
-    .search-form input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(240,68,75,.12); }
+    .search-form input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft-12); }
     .search-form svg { position: absolute; top: 13px; left: 13px; width: 17px; height: 17px; color: var(--muted); pointer-events: none; }
     .sidebar-bottom { margin-top: auto; padding-top: 28px; }
     .accent-rule { width: 42px; height: 2px; margin-bottom: 15px; background: var(--accent); }
@@ -191,18 +209,24 @@
     .post-grid.masonry-active { display: block; position: relative; width: 100%; }
     .post-grid.masonry-active > .post-card { position: absolute; top: 0; left: 0; margin: 0; }
     .post-card { min-width: 0; grid-row-end: auto; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); break-inside: avoid; transition: border-color .2s ease, transform .2s ease, background-color .2s ease; }
-    .post-card:hover { border-color: rgba(240,68,75,.35); transform: translateY(-2px); }
+    .post-card:hover { border-color: var(--accent-soft-35); transform: translateY(-2px); }
     .legacy-post-content[hidden], .npf-rendered[hidden] { display:none !important; }
     .post-card.has-npf .npf-rendered { display:block; }
     .npf-poll-option { padding:10px 12px; margin:7px 0; border:1px solid var(--line); border-radius:7px; color:var(--text); }
     /* Native Tumblr media embeds and legacy post-format output */
     .post-content-media { margin: 0; padding: 0; }
     /* Media-led cards run edge-to-edge; only their captions and controls retain spacing. */
-    .post-photo .post-content-media,
-    .post-panorama .post-content-media,
-    .post-video .post-video-content,
-    .post-photoset .post-photoset-content,
-    .post-link .legacy-post-content > .post-content { margin: 0 !important; padding: 0 !important; }
+    .post-photo .post-content-media, .post-panorama .post-content-media,
+    .post-video .post-video-content, .post-photoset .post-photoset-content,
+    .post-link .legacy-post-content > .post-content {
+      width:calc(100% + 30px) !important; max-width:none !important;
+      margin:-13px -15px 0 !important; padding:0 !important;
+    }
+    .post-photo .post-media-inner, .post-panorama .post-media-inner,
+    .post-video .video-frame, .post-photoset .photoset-native { width:100%; max-width:none; border-radius:0; }
+    .post-photo .post-content-media > figcaption, .post-panorama .post-content-media > figcaption,
+    .post-video .post-video-content > figcaption, .post-photoset .post-photoset-content > figcaption,
+    .post-link .post-content > .post-body { padding:13px 15px 12px !important; }
     .post-media-inner { position: relative; overflow: hidden; background: var(--surface-raised); }
     .post-media-inner img { display: block; width: 100%; height: auto; }
     .photoset-native { width: 100%; overflow: hidden; }
@@ -326,7 +350,7 @@
     .post-action.bookmark { margin-left: auto; }
     .post-tags { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 14px; }
     .post-tag { display: inline-flex; padding: 4px 7px; border-radius: 5px; background: var(--tag-bg); color: var(--tag-text); font-size: 10px; line-height: 1.2; }
-    .quote-card { position: relative; padding: 21px 18px 17px; background: linear-gradient(145deg, rgba(240,68,75,.13), rgba(240,68,75,.025) 65%), var(--surface); }
+    .quote-card { position: relative; padding: 21px 18px 17px; background: linear-gradient(145deg, var(--accent-soft-13), var(--accent-soft-3) 65%), var(--surface); }
     .quote-mark { margin: -5px 0 -2px; color: var(--accent); font-family: Georgia, serif; font-size: 58px; line-height: .9; }
     .quote-text { margin: 0; font-family: var(--font-display); font-size: 23px; line-height: 1.22; font-style: italic; }
     .quote-source { margin: 13px 0 0; color: var(--muted); font-size: 12px; }
@@ -341,7 +365,13 @@
     .link-card-label, .audio-label { display: flex; align-items: center; gap: 9px; margin-bottom: 11px; color: var(--accent); font-size: 10px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; }
     .link-card-label svg, .audio-label svg { width: 17px; height: 17px; }
     .link-card .post-title { font-size: 21px; }
-    .audio-card { padding: 18px; background: linear-gradient(140deg, rgba(240,68,75,.12), transparent 65%), var(--surface); }
+    .audio-card { padding:18px; background:linear-gradient(140deg,var(--accent-soft-12),transparent 65%),var(--surface); }
+    .resmax-audio-player { display:flex; align-items:center; gap:12px; min-height:58px; padding:10px 12px; border:1px solid var(--line); border-radius:12px; background:var(--surface-raised); }
+    .audio-play, .audio-volume { display:grid; place-items:center; flex:0 0 36px; width:36px; height:36px; padding:0; border:0; border-radius:50%; background:var(--accent); color:#fff; cursor:pointer; }
+    .audio-play svg { width:16px; height:16px; } .audio-volume { background:transparent; color:var(--muted); } .audio-volume svg { width:19px; height:19px; }
+    .audio-track { flex:1; min-width:0; } .audio-track-meta { display:flex; justify-content:space-between; margin-bottom:5px; color:var(--muted); font-size:10px; font-variant-numeric:tabular-nums; }
+    .audio-progress { display:block; width:100%; height:4px; margin:0; accent-color:var(--accent); cursor:pointer; }
+    .resmax-audio { display:none; }
     .audio-player { display: flex; align-items: center; gap: 11px; }
     .audio-play { width: 39px; height: 39px; display: grid; place-items: center; flex: 0 0 39px; border-radius: 50%; background: var(--accent); color: #fff; }
     .audio-play svg { width: 16px; height: 16px; }
@@ -394,18 +424,24 @@
     .npf-row .npf-image { min-width:0; margin:0; }
     .npf-row .npf-image img { width:100%; height:100%; object-fit:cover; }
     .npf-source { display:none !important; }
+    .like-control, .reblog-control { position:relative; color:var(--muted); }
+    .like-control > svg, .reblog-control > svg { position:relative; z-index:1; display:block; width:20px; height:20px; pointer-events:none; }
+    .like-control:hover, .reblog-control:hover { color:var(--accent); }
     /* Keep Tumblr's own LikeButton/ReblogButton visible and clickable.
        The official Tumblr theme outputs these controls directly rather than
        hiding them beneath decorative SVG overlays. */
-    .post-action.native-tumblr-action { width:24px; min-width:24px; height:24px; min-height:24px; display:inline-flex; align-items:center; justify-content:center; overflow:visible; }
-    .native-tumblr-action iframe,
-    .native-tumblr-action .like_button,
-    .native-tumblr-action .reblog_button { display:block !important; width:22px !important; height:22px !important; min-width:22px !important; min-height:22px !important; margin:0 !important; border:0 !important; vertical-align:middle !important; }
-    .native-tumblr-action a { display:inline-flex; align-items:center; justify-content:center; }
-    .native-tumblr-action svg { display:block; width:20px; height:20px; }
-    html[data-theme="light"] .native-tumblr-action iframe { filter:invert(1); }
-    .post-actions .post-action { flex:0 0 auto; }
-    .post-actions .notes { white-space:nowrap; }
+     .post-actions .native-tumblr-action { display:inline-flex !important; flex:0 0 26px; align-items:center; justify-content:center; width:26px; min-width:26px; height:26px; min-height:26px; margin:0; padding:0; overflow:visible; opacity:1; visibility:visible; }
+     .native-tumblr-action .like_button,
+     .native-tumblr-action .reblog_button { position:relative !important; display:inline-block !important; width:26px !important; min-width:26px !important; height:26px !important; min-height:26px !important; margin:0 !important; padding:0 !important; border:0 !important; background:transparent !important; opacity:1 !important; visibility:visible !important; overflow:visible !important; }
+     .native-tumblr-action .like-control iframe, .native-tumblr-action .like_button iframe { position:absolute !important; inset:0 !important; z-index:2 !important; display:block !important; width:100% !important; height:100% !important; min-width:100% !important; min-height:100% !important; margin:0 !important; padding:0 !important; border:0 !important; opacity:.01 !important; visibility:visible !important; pointer-events:auto !important; cursor:pointer !important; }
+     .like-control, .reblog-control { position:relative; color:var(--muted); }
+     .like-control > svg, .reblog-control > svg { position:relative; z-index:1; display:block; width:20px; height:20px; pointer-events:none; }
+     .like-control:hover, .reblog-control:hover { color:var(--accent); }
+     .native-tumblr-action .reblog_button iframe { display:none !important; }
+     .native-tumblr-action a { display:inline-flex !important; align-items:center; justify-content:center; width:26px; height:26px; }
+     .native-tumblr-action svg { display:block; width:22px; height:22px; }
+     html[data-theme="light"] .native-tumblr-action iframe { filter:invert(1); }
+     .post-actions > .post-action { flex:0 0 auto; }
     .chat-lines { margin:0; padding:0; list-style:none; }
     .chat-lines li { padding:8px 0; border-top:1px solid var(--soft-line); }
     .chat-lines li:first-child { border-top:0; }
@@ -613,6 +649,7 @@
           {block:IfInstagramURL}<a class="social-link" href="{text:Instagram URL}" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>{/block:IfInstagramURL}
           {block:IfGitHubURL}<a class="social-link" href="{text:GitHub URL}" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .9a11.1 11.1 0 0 0-3.5 21.6c.6.1.8-.2.8-.6v-2.1c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.6-1.3-1.6-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.4-5.5-6.1 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.7-2.8 5.8-5.5 6.1.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6A11.1 11.1 0 0 0 12 .9z"/></svg></a>{/block:IfGitHubURL}
           {block:IfYouTubeURL}<a class="social-link" href="{text:YouTube URL}" aria-label="YouTube" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7a3 3 0 0 0-2.1-2.1C19 4.4 12 4.4 12 4.4s-7 0-8.9.5A3 3 0 0 0 1 7a31 31 0 0 0-.5 5 31 31 0 0 0 .5 5 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5A3 3 0 0 0 23 17a31 31 0 0 0 .5-5 31 31 0 0 0-.5-5zM9.7 15.5v-7l6 3.5z"/></svg></a>{/block:IfYouTubeURL}
+          {block:IfWebsiteURL}<a class="social-link" href="{text:Website URL}" aria-label="Website" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></a>{/block:IfWebsiteURL}
           {block:IfLinkedInURL}<a class="social-link" href="{text:LinkedIn URL}" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5.2 3.5a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4zM3.3 9.4h3.8v11.3H3.3zM9.4 9.4H13v1.5h.1a4 4 0 0 1 3.6-2c3.9 0 4.6 2.5 4.6 5.7v6.1h-3.8v-5.4c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9v5.5H9.4z"/></svg></a>{/block:IfLinkedInURL}
         </div>
         {/block:IfShowSocialLinks}
@@ -666,7 +703,7 @@
         {block:AskEnabled}<a class="nav-link" href="/ask">✉ <span>{AskLabel}</span></a>{/block:AskEnabled}
       </nav>
       {block:IfShowSearch}<form class="search-form drawer-search" action="/search" method="get" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input type="search" name="q" value="{SearchQuery}" placeholder="Search this blog…" aria-label="Search this blog"></form>{/block:IfShowSearch}
-      <div class="drawer-credit"><div class="accent-rule"></div><p class="sidebar-note">A modern, responsive Tumblr theme by Neeraj Mourya.</p><a class="sidebar-credit" href="https://digitobit.com" target="_blank" rel="noopener noreferrer">Digitobit.com ↗</a>
+      <div class="drawer-credit">{block:IfShowSidebarCredit}<div class="accent-rule"></div><p class="sidebar-note">A modern, responsive Tumblr theme by Neeraj Mourya.</p><a class="sidebar-credit" href="https://digitobit.com" target="_blank" rel="noopener noreferrer">Digitobit.com ↗</a>{/block:IfShowSidebarCredit}
         <div class="theme-control"><span class="theme-control-label">Appearance</span><div class="theme-control-actions"><button class="theme-switch" data-theme-switch type="button" role="switch" aria-checked="false" aria-label="Toggle light and dark appearance"><span class="theme-switch-thumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 15.5A8 8 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z"/></svg></span></button><button class="system-mode" data-system-mode type="button">System</button></div></div>
       </div>
     </aside>
@@ -704,7 +741,16 @@
         {block:PermalinkPage}<div class="permalink-layout">{/block:PermalinkPage}
         <section class="post-grid" id="post-grid" aria-label="Blog posts">
           {block:Posts inlineMediaWidth="700" inlineNestedMediaWidth="700"}
-          <article class="post-card {block:Text}post-text{/block:Text}{block:Photo}post-photo{/block:Photo}{block:Photoset}post-photoset{/block:Photoset}{block:Video}post-video{/block:Video}{block:Audio}post-audio{/block:Audio}{block:Quote}post-quote{/block:Quote}{block:Link}post-link{/block:Link}{block:Chat}post-chat{/block:Chat}{block:Answer}post-answer{/block:Answer}" id="post-{PostID}" data-post-card data-post-id="{PostID}">
+              {block:Audio}
+                <div class="post-content audio-card">
+                  <div class="audio-label">Audio</div>
+                  <div class="audio_container">{block:AudioEmbed}{AudioEmbed color="white"}{/block:AudioEmbed}</div>
+                  {block:NotReblog}{block:Caption}<div class="post-body e-content">{Caption}</div>{/block:Caption}{/block:NotReblog}
+                  {block:RebloggedFrom}<div class="reblog-list">{block:Reblogs}<div class="post-reblog-trail-item"><div class="post-reblog-header"><img class="post-avatar-image" src="{PortraitURL-64}" alt=""><a class="post-tumblelog-name" href="{Permalink}">{Username}</a></div><div class="post-body e-content">{Body}</div></div>{/block:Reblogs}</div>{/block:RebloggedFrom}
+                </div>
+              {/block:Audio}
+
+          <article class="post-card {block:Text}post-text{/block:Text}{block:Photo}post-photo{/block:Photo}{block:Panorama}post-panorama{/block:Panorama}{block:Photoset}post-photoset{/block:Photoset}{block:Video}post-video{/block:Video}{block:Audio}post-audio{/block:Audio}{block:Quote}post-quote{/block:Quote}{block:Link}post-link{/block:Link}{block:Chat}post-chat{/block:Chat}{block:Answer}post-answer{/block:Answer}" id="post-{PostID}" data-post-card data-post-id="{PostID}">
             <section class="legacy-post-content">
               {block:Text}
                 <div class="post-content">
@@ -813,15 +859,15 @@
 
             {block:Date}
             <div class="post-actions">
-              {block:IfShowLikeButton}<span class="post-action native-tumblr-action like-control" title="Like this post">{LikeButton size="20" color="white"}</span>{/block:IfShowLikeButton}
-              {block:IfShowReblogButton}<span class="post-action native-tumblr-action reblog-control" title="Reblog this post">{ReblogButton size="20" color="white"}</span>{/block:IfShowReblogButton}
-              <a class="post-action" href="{Permalink}" title="Open post" aria-label="Open post and notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg></a>
+               {block:IfShowLikeButton}<span class="post-action native-tumblr-action like-control" title="Like this post" aria-label="Like this post"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/></svg>{LikeButton size="20" color="white"}</span>{/block:IfShowLikeButton}
+               {block:IfShowReblogButton}<a class="post-action native-tumblr-action reblog-control" href="{ReblogURL}" target="_blank" rel="noopener noreferrer" title="Reblog this post" aria-label="Reblog this post"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 3 4 4-4 4"/><path d="M3 11V9a2 2 0 0 1 2-2h16"/><path d="m7 21-4-4 4-4"/><path d="M21 13v2a2 2 0 0 1-2 2H3"/></svg></a>{/block:IfShowReblogButton}
+              <a class="post-action" href="{Permalink}#notes" title="View comments and notes" aria-label="View comments and notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg></a>
               {block:IfShowPostDates}<a class="post-action post-date-meta" href="{Permalink}" title="Published {Month} {DayOfMonth}, {Year}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><time datetime="{Year}-{MonthNumberWithZero}-{DayOfMonthWithZero}">{ShortMonth} {DayOfMonth}, {Year}</time></a>{/block:IfShowPostDates}
-              {block:IfShowNotesCount}{block:NoteCount}<a class="post-action notes" href="{Permalink}#notes">{NoteCount} notes</a>{/block:NoteCount}{/block:IfShowNotesCount}
+              {block:IfShowNotesCount}<a class="post-action notes" href="{Permalink}#notes" aria-label="{NoteCountWithLabel}">{NoteCountWithLabel}</a>{/block:IfShowNotesCount}
               <a class="post-action bookmark" href="{Permalink}" aria-label="Open permalink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4.8A1.8 1.8 0 0 1 7.8 3h8.4A1.8 1.8 0 0 1 18 4.8V21l-6-4-6 4z"/></svg></a>
             </div>
             {/block:Date}
-            {block:HasTags}<div class="post-tags" aria-label="Post tags">{block:Tags}<a class="post-tag" href="{TagURL}">#{Tag}</a>{/block:Tags}</div>{/block:HasTags}
+            {block:IfShowPostTags}{block:HasTags}<div class="post-tags" aria-label="Post tags">{block:Tags}<a class="post-tag" href="{TagURL}">#{Tag}</a>{/block:Tags}</div>{/block:HasTags}{/block:IfShowPostTags}
           </article>
           {/block:Posts}
         </section>
@@ -958,6 +1004,30 @@
     });
     window.addEventListener('resize', syncSidebarToggle, { passive: true });
     syncSidebarToggle();
+
+    /* Custom native HTML5 audio controls. AudioURL is supplied by Tumblr. */
+    document.querySelectorAll('[data-audio-player]').forEach(function (player) {
+      var audio = player.querySelector('audio');
+      var play = player.querySelector('[data-audio-play]');
+      var mute = player.querySelector('[data-audio-mute]');
+      var progress = player.querySelector('[data-audio-progress]');
+      var current = player.querySelector('[data-audio-current]');
+      var duration = player.querySelector('[data-audio-duration]');
+      if (!audio || !play || !progress) return;
+      function clock(value) { if (!isFinite(value)) return '0:00'; var m=Math.floor(value/60), s=Math.floor(value%60); return m+':'+(s<10?'0':'')+s; }
+      function paint() {
+        if (current) current.textContent=clock(audio.currentTime);
+        if (duration) duration.textContent=clock(audio.duration);
+        progress.value=audio.duration ? Math.round(audio.currentTime/audio.duration*1000) : 0;
+        play.setAttribute('aria-label',audio.paused?'Play audio':'Pause audio');
+        play.innerHTML=audio.paused?'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>':'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg>';
+      }
+      play.addEventListener('click',function(){ if(audio.paused) audio.play().catch(function(){}); else audio.pause(); });
+      audio.addEventListener('play',paint); audio.addEventListener('pause',paint); audio.addEventListener('timeupdate',paint); audio.addEventListener('loadedmetadata',paint); audio.addEventListener('ended',paint);
+      progress.addEventListener('input',function(){ if(audio.duration) audio.currentTime=(Number(progress.value)/1000)*audio.duration; });
+      if(mute) mute.addEventListener('click',function(){audio.muted=!audio.muted;mute.setAttribute('aria-label',audio.muted?'Unmute audio':'Mute audio');mute.style.color=audio.muted?'var(--accent)':'var(--muted)';});
+      paint();
+    });
 
     /* True shortest-column masonry. Cards are measured at their rendered width,
        then placed into the currently shortest column. This keeps the vertical
