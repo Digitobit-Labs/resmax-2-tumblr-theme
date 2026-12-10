@@ -365,7 +365,13 @@
     .link-card-label, .audio-label { display: flex; align-items: center; gap: 9px; margin-bottom: 11px; color: var(--accent); font-size: 10px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; }
     .link-card-label svg, .audio-label svg { width: 17px; height: 17px; }
     .link-card .post-title { font-size: 21px; }
-    .audio-card { padding: 18px; background: linear-gradient(140deg, var(--accent-soft-12), transparent 65%), var(--surface); }
+    .audio-card { padding:18px; background:linear-gradient(140deg,var(--accent-soft-12),transparent 65%),var(--surface); }
+    .resmax-audio-player { display:flex; align-items:center; gap:12px; min-height:58px; padding:10px 12px; border:1px solid var(--line); border-radius:12px; background:var(--surface-raised); }
+    .audio-play, .audio-volume { display:grid; place-items:center; flex:0 0 36px; width:36px; height:36px; padding:0; border:0; border-radius:50%; background:var(--accent); color:#fff; cursor:pointer; }
+    .audio-play svg { width:16px; height:16px; } .audio-volume { background:transparent; color:var(--muted); } .audio-volume svg { width:19px; height:19px; }
+    .audio-track { flex:1; min-width:0; } .audio-track-meta { display:flex; justify-content:space-between; margin-bottom:5px; color:var(--muted); font-size:10px; font-variant-numeric:tabular-nums; }
+    .audio-progress { display:block; width:100%; height:4px; margin:0; accent-color:var(--accent); cursor:pointer; }
+    .resmax-audio { display:none; }
     .audio-player { display: flex; align-items: center; gap: 11px; }
     .audio-play { width: 39px; height: 39px; display: grid; place-items: center; flex: 0 0 39px; border-radius: 50%; background: var(--accent); color: #fff; }
     .audio-play svg { width: 16px; height: 16px; }
@@ -418,6 +424,9 @@
     .npf-row .npf-image { min-width:0; margin:0; }
     .npf-row .npf-image img { width:100%; height:100%; object-fit:cover; }
     .npf-source { display:none !important; }
+    .like-control, .reblog-control { position:relative; color:var(--muted); }
+    .like-control > svg, .reblog-control > svg { position:relative; z-index:1; display:block; width:20px; height:20px; pointer-events:none; }
+    .like-control:hover, .reblog-control:hover { color:var(--accent); }
     /* Keep Tumblr's own LikeButton/ReblogButton visible and clickable.
        The official Tumblr theme outputs these controls directly rather than
        hiding them beneath decorative SVG overlays. */
@@ -1001,6 +1010,30 @@
     });
     window.addEventListener('resize', syncSidebarToggle, { passive: true });
     syncSidebarToggle();
+
+    /* Custom native HTML5 audio controls. AudioURL is supplied by Tumblr. */
+    document.querySelectorAll('[data-audio-player]').forEach(function (player) {
+      var audio = player.querySelector('audio');
+      var play = player.querySelector('[data-audio-play]');
+      var mute = player.querySelector('[data-audio-mute]');
+      var progress = player.querySelector('[data-audio-progress]');
+      var current = player.querySelector('[data-audio-current]');
+      var duration = player.querySelector('[data-audio-duration]');
+      if (!audio || !play || !progress) return;
+      function clock(value) { if (!isFinite(value)) return '0:00'; var m=Math.floor(value/60), s=Math.floor(value%60); return m+':'+(s<10?'0':'')+s; }
+      function paint() {
+        if (current) current.textContent=clock(audio.currentTime);
+        if (duration) duration.textContent=clock(audio.duration);
+        progress.value=audio.duration ? Math.round(audio.currentTime/audio.duration*1000) : 0;
+        play.setAttribute('aria-label',audio.paused?'Play audio':'Pause audio');
+        play.innerHTML=audio.paused?'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>':'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg>';
+      }
+      play.addEventListener('click',function(){ if(audio.paused) audio.play().catch(function(){}); else audio.pause(); });
+      audio.addEventListener('play',paint); audio.addEventListener('pause',paint); audio.addEventListener('timeupdate',paint); audio.addEventListener('loadedmetadata',paint); audio.addEventListener('ended',paint);
+      progress.addEventListener('input',function(){ if(audio.duration) audio.currentTime=(Number(progress.value)/1000)*audio.duration; });
+      if(mute) mute.addEventListener('click',function(){audio.muted=!audio.muted;mute.setAttribute('aria-label',audio.muted?'Unmute audio':'Mute audio');mute.style.color=audio.muted?'var(--accent)':'var(--muted)';});
+      paint();
+    });
 
     /* True shortest-column masonry. Cards are measured at their rendered width,
        then placed into the currently shortest column. This keeps the vertical
