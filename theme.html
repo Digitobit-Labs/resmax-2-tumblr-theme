@@ -359,7 +359,7 @@
     .share-menu a, .share-menu button { display:flex; align-items:center; justify-content:space-between; width:100%; padding:8px 10px; border:0; border-radius:5px; background:transparent; color:var(--text); font:500 12px var(--font-ui); text-align:left; text-decoration:none; white-space:nowrap; cursor:pointer; }
     .share-menu a:hover, .share-menu button:hover { color:var(--accent); background:var(--control-bg); }
     .share-submenu { position:relative; }
-    .share-submenu > .share-submenu-items { position:absolute; left:calc(100% + 4px); bottom:0; display:none; min-width:145px; padding:5px; border:1px solid var(--line); border-radius:9px; background:var(--surface-raised); box-shadow:var(--shadow); }
+    .share-submenu > .share-submenu-items { position:absolute; right:calc(100% + 4px); left:auto; bottom:0; display:none; width:max-content; min-width:145px; max-width:min(190px, calc(100vw - 24px)); padding:5px; border:1px solid var(--line); border-radius:9px; background:var(--surface-raised); box-shadow:var(--shadow); }
     .share-submenu:focus-within > .share-submenu-items, .share-submenu:hover > .share-submenu-items, .share-submenu.is-open > .share-submenu-items { display:block; }
     .disqus-area { margin-top:24px; padding:20px; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); }
     .disqus-area:empty { display:none; }
@@ -1061,13 +1061,12 @@
     (function () {
       var shortname = (document.body.getAttribute('data-disqus-shortname') || '').trim();
       var commentLinks = document.querySelectorAll('[data-comment-link]');
-      if (!shortname) {
-        commentLinks.forEach(function (link) { link.href = link.href.replace(/#disqus_thread$/, '#notes'); });
-        var area = document.querySelector('.disqus-area');
-        if (area) area.innerHTML = '<h2 class="post-title">Comments</h2><p class="post-body">Comments are not configured yet. Add your Disqus Shortname in Tumblr theme options to enable comments.</p>';
+      var area = document.querySelector('.disqus-area');
+      if (!shortname || !/^[a-z0-9-]+$/i.test(shortname)) {
+        commentLinks.forEach(function (link) { link.remove(); });
+        if (area) area.remove();
         return;
       }
-      if (!/^[a-z0-9-]+$/i.test(shortname)) return;
       var thread = document.getElementById('disqus_thread');
       if (!thread) return;
       var canonical = window.location.href.split('#')[0];
