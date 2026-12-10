@@ -359,7 +359,7 @@
     .share-menu a:hover, .share-menu button:hover { color:var(--accent); background:var(--control-bg); }
     .share-submenu { position:relative; }
     .share-submenu > .share-submenu-items { position:absolute; left:calc(100% + 4px); bottom:0; display:none; min-width:145px; padding:5px; border:1px solid var(--line); border-radius:9px; background:var(--surface-raised); box-shadow:var(--shadow); }
-    .share-submenu:focus-within > .share-submenu-items, .share-submenu:hover > .share-submenu-items { display:block; }
+    .share-submenu:focus-within > .share-submenu-items, .share-submenu:hover > .share-submenu-items, .share-submenu.is-open > .share-submenu-items { display:block; }
     .disqus-area { margin-top:24px; padding:20px; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); }
     .disqus-area:empty { display:none; }
     .post-tags { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 14px; }
@@ -1111,12 +1111,21 @@
           trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
           return;
         }
+        var submenuTrigger = event.target.closest('.share-submenu > button');
+        if (submenuTrigger) {
+          event.preventDefault();
+          var submenu = submenuTrigger.parentElement;
+          var expanded = submenuTrigger.getAttribute('aria-expanded') === 'true';
+          submenuTrigger.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+          submenu.classList.toggle('is-open', !expanded);
+          return;
+        }
         var item = event.target.closest('[data-share]');
         if (item) {
           event.preventDefault();
           var shareWrap = item.closest('.post-share');
           var card = item.closest('.post-card');
-          var urlNode = card && card.querySelector('.post-title a, .post-link a, .post-actions .bookmark');
+          var urlNode = card && card.querySelector('.post-actions .bookmark, .post-title a[href*=\"tumblr.com\"]');
           var url = urlNode && urlNode.href ? urlNode.href : (card && card.querySelector('[data-post-id]') ? window.location.origin + window.location.pathname : window.location.href);
           var titleNode = card && card.querySelector('.post-title');
           var title = titleNode ? titleNode.textContent.trim() : document.title;
