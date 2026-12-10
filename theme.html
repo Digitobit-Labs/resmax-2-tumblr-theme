@@ -442,6 +442,39 @@
      .native-tumblr-action svg { display:block; width:22px; height:22px; }
      html[data-theme="light"] .native-tumblr-action iframe { filter:invert(1); }
      .post-actions > .post-action { flex:0 0 auto; }
+    /* Consistent post-action icon sizing and alignment. */
+    .post-actions { align-items:center; gap:10px; }
+    .post-actions > .post-action:not(.post-date-meta) {
+      box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center;
+      flex:0 0 30px; width:30px; min-width:30px; height:30px; min-height:30px;
+    }
+    .post-actions > .post-action:not(.post-date-meta) > svg {
+      display:block; flex:0 0 18px; width:18px !important; height:18px !important;
+    }
+    .post-actions > .post-action.post-date-meta {
+      box-sizing:border-box; display:inline-flex; align-items:center; gap:6px;
+      width:auto; min-width:0; height:30px; min-height:30px; flex:0 0 auto;
+    }
+    .post-actions > .post-action.post-date-meta > svg {
+      display:block; flex:0 0 18px; width:18px !important; height:18px !important;
+    }
+    .post-actions > .native-tumblr-action {
+      box-sizing:border-box; flex:0 0 30px !important; width:30px !important;
+      min-width:30px !important; height:30px !important; min-height:30px !important;
+    }
+    .post-actions .native-tumblr-action .like_button,
+    .post-actions .native-tumblr-action .reblog_button,
+    .post-actions .native-tumblr-action a {
+      box-sizing:border-box; width:30px !important; min-width:30px !important;
+      height:30px !important; min-height:30px !important;
+    }
+    .post-actions .native-tumblr-action > svg,
+    .post-actions .native-tumblr-action a > svg {
+      display:block; width:18px !important; height:18px !important;
+    }
+    .post-actions .native-tumblr-action iframe {
+      width:30px !important; height:30px !important;
+    }
     .chat-lines { margin:0; padding:0; list-style:none; }
     .chat-lines li { padding:8px 0; border-top:1px solid var(--soft-line); }
     .chat-lines li:first-child { border-top:0; }
