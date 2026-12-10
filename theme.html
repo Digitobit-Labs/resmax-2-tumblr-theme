@@ -741,22 +741,8 @@
         {block:PermalinkPage}<div class="permalink-layout">{/block:PermalinkPage}
         <section class="post-grid" id="post-grid" aria-label="Blog posts">
           {block:Posts inlineMediaWidth="700" inlineNestedMediaWidth="700"}
-               {block:Audio}
-                 <div class="post-content audio-card">
-                   <div class="audio-label">Now playing</div>
-                   {block:AudioPlayer}
-                   <div class="resmax-audio-player" data-audio-player>
-                     <audio class="resmax-audio" preload="metadata" src="{AudioURL}"></audio>
-                     <button class="audio-play" type="button" data-audio-play aria-label="Play audio"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
-                     <div class="audio-track"><div class="audio-track-meta"><span data-audio-current>0:00</span><span data-audio-duration>--:--</span></div><input class="audio-progress" data-audio-progress type="range" min="0" max="1000" value="0" step="1" aria-label="Audio progress"></div>
-                     <button class="audio-volume" type="button" data-audio-mute aria-label="Mute audio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4z"/><path d="M17 9a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12"/></svg></button>
-                   </div>
-                   {/block:AudioPlayer}
-                   {block:AudioEmbed}<div class="audio_container">{AudioEmbed color="white"}</div>{/block:AudioEmbed}
-                   {block:NotReblog}{block:Caption}<div class="post-body e-content">{Caption}</div>{/block:Caption}{/block:NotReblog}
-                   {block:RebloggedFrom}<div class="reblog-list">{block:Reblogs}<div class="post-reblog-trail-item"><div class="post-reblog-header"><img class="post-avatar-image" src="{PortraitURL-64}" alt=""><a class="post-tumblelog-name" href="{Permalink}">{Username}</a></div><div class="post-body e-content">{Body}</div></div>{/block:Reblogs}</div>{/block:RebloggedFrom}
-                 </div>
-               {/block:Audio}
+          <article class="post-card {block:Text}post-text{/block:Text}{block:Photo}post-photo{/block:Photo}{block:Panorama}post-panorama{/block:Panorama}{block:Photoset}post-photoset{/block:Photoset}{block:Video}post-video{/block:Video}{block:Audio}post-audio{/block:Audio}{block:Quote}post-quote{/block:Quote}{block:Link}post-link{/block:Link}{block:Chat}post-chat{/block:Chat}{block:Answer}post-answer{/block:Answer}" id="post-{PostID}" data-post-card data-post-id="{PostID}">
+            <section class="legacy-post-content">
             <section class="legacy-post-content">
               {block:Text}
                 <div class="post-content">
