@@ -158,7 +158,7 @@
     .brand-mark { width: 42px; height: 42px; flex: 0 0 42px; color: var(--accent); }
     .brand-name { display: block; font-size: 21px; line-height: 1.1; font-weight: 800; letter-spacing: -.8px; }
     .brand-subtitle { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: 1.5px; }
-    .profile { text-align: center; padding: 0 3px 24px; border-bottom: 1px solid var(--line); }
+    .profile { text-align: center; margin-top:50px; padding: 0 3px 24px; border-bottom: 1px solid var(--line); }
     .avatar { display: block; width: 96px; height: 96px; margin: 0 auto 13px; border: 1px solid var(--line); border-radius: 50%; object-fit: cover; background: var(--surface-raised); }
     .profile-title { margin: 0; font-size: 20px; line-height: 1.25; font-weight: 800; letter-spacing: -.55px; }
     .profile-role { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
@@ -711,10 +711,6 @@
   <div class="site-shell">
     <!-- Desktop sidebar -->
     <aside class="sidebar" id="blog-sidebar" aria-label="Blog sidebar">
-      <a class="brand" href="/" aria-label="{Title} home">
-        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M5 8h32L25 20h13L12 43l8-18H8l12-10H5z"/><path fill="currentColor" opacity=".68" d="M20 15h17l-9 8H15z"/></svg>
-        <span><span class="brand-name">Resmax 2.0</span><span class="brand-subtitle">TUMBLR THEME</span></span>
-      </a>
       <div class="profile">
         {block:ShowAvatar}<img class="avatar" src="{PortraitURL-128}" alt="{Title}" loading="lazy">{/block:ShowAvatar}
         <h1 class="profile-title">{Title}</h1>
@@ -753,8 +749,7 @@
 
     <!-- Mobile off-canvas drawer -->
     <div class="mobile-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
-    <aside class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation" aria-hidden="true">
-      
+    <aside class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation" aria-hidden="true">      
       <div class="drawer-profile">
         <img class="avatar" src="{PortraitURL-128}" alt="{Title}" loading="lazy">
         <h2 class="profile-title">{Title}</h2>
