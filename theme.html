@@ -320,6 +320,18 @@
     .post-photoset-content > .post-body, .post-video-content > .post-body { padding: 13px 15px 12px; }
     .video-frame { position: relative; width: 100%; overflow: hidden; background: #000; }
     .video-frame iframe, .video-frame video, .video-frame embed, .video-frame object { display: block; width: 100%; max-width: 100%; }
+    .resmax-video-shell { position:relative; width:100%; overflow:hidden; background:#050505; line-height:0; }
+    .resmax-video-shell video { display:block; width:100%; max-width:100%; height:auto; aspect-ratio:16/9; object-fit:contain; accent-color:var(--accent); }
+    .resmax-video-controls { position:absolute; right:0; bottom:0; left:0; display:flex; align-items:center; gap:10px; min-height:54px; padding:23px 13px 11px; background:linear-gradient(transparent,rgba(0,0,0,.82)); color:#fff; line-height:1; }
+    .video-control-button { display:grid; place-items:center; flex:0 0 34px; width:34px; height:34px; padding:0; border:0; border-radius:50%; background:var(--accent); color:#fff; cursor:pointer; transition:transform .18s ease,filter .18s ease; }
+    .video-control-button:hover { transform:translateY(-1px); filter:brightness(1.1); }
+    .video-control-button:focus-visible, .video-progress:focus-visible { outline:2px solid #fff; outline-offset:2px; }
+    .video-control-button svg { width:15px; height:15px; }
+    .video-control-time { flex:0 0 auto; color:rgba(255,255,255,.88); font:500 10px/1 var(--font-ui); font-variant-numeric:tabular-nums; }
+    .video-progress { --video-progress:0%; flex:1 1 auto; min-width:20px; width:100%; height:5px; margin:0; border-radius:8px; appearance:none; background:linear-gradient(to right,var(--accent) var(--video-progress),rgba(255,255,255,.38) var(--video-progress)); cursor:pointer; }
+    .video-progress::-webkit-slider-thumb { width:12px; height:12px; border:2px solid #fff; border-radius:50%; appearance:none; background:var(--accent); box-shadow:0 0 0 1px var(--accent); }
+    .video-progress::-moz-range-thumb { width:9px; height:9px; border:2px solid #fff; border-radius:50%; background:var(--accent); box-shadow:0 0 0 1px var(--accent); }
+    @media (max-width:480px) { .resmax-video-controls { gap:7px; padding-right:9px; padding-left:9px; } .video-control-time { font-size:9px; } .video-control-button { flex-basis:30px; width:30px; height:30px; } }
     .audio_container { width: 100%; min-height: 80px; overflow: hidden; }
     .audio_container iframe { display: block; max-width: 100%; }
     .audio_container audio { width: 100%; }
@@ -1071,6 +1083,16 @@
       <button class="audio-volume" type="button" data-audio-mute aria-label="Mute audio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12"/></svg></button>
     </div>
   </template>
+  <template id="resmax-video-controls-template">
+    <div class="resmax-video-controls" data-video-controls>
+      <button class="video-control-button" type="button" data-video-play aria-label="Play video"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+      <span class="video-control-time" data-video-current>0:00</span>
+      <input class="video-progress" data-video-progress type="range" min="0" max="1000" value="0" aria-label="Seek video">
+      <span class="video-control-time" data-video-duration>0:00</span>
+      <button class="video-control-button" type="button" data-video-mute aria-label="Unmute video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12"/></svg></button>
+      <button class="video-control-button" type="button" data-video-fullscreen aria-label="Enter full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3"/></svg></button>
+    </div>
+  </template>
 
   <script>
   (function () {
@@ -1261,6 +1283,53 @@
       if (title && title.textContent.trim()) titleNode.textContent = title.textContent.trim();
       audio.parentNode.insertBefore(player, audio);
       bindAudioControls(player, audio, null);
+    });
+
+    /* Wrap Tumblr-hosted HTML5 videos in theme-accent playback controls. */
+    function bindVideoControls(video, shell, controls) {
+      var play = controls.querySelector('[data-video-play]');
+      var mute = controls.querySelector('[data-video-mute]');
+      var progress = controls.querySelector('[data-video-progress]');
+      var current = controls.querySelector('[data-video-current]');
+      var duration = controls.querySelector('[data-video-duration]');
+      var fullscreen = controls.querySelector('[data-video-fullscreen]');
+      function clock(value) { if (!isFinite(value)) return '0:00'; var m=Math.floor(value/60), s=Math.floor(value%60); return m+':'+(s<10?'0':'')+s; }
+      function paint() {
+        if (current) current.textContent=clock(video.currentTime);
+        if (duration) duration.textContent=clock(video.duration);
+        progress.value=video.duration ? Math.round(video.currentTime/video.duration*1000) : 0;
+        progress.style.setProperty('--video-progress',(Number(progress.value)/10)+'%');
+        play.setAttribute('aria-label',video.paused?'Play video':'Pause video');
+        play.innerHTML=video.paused?'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>':'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg>';
+        mute.setAttribute('aria-label',video.muted?'Unmute video':'Mute video');
+      }
+      function togglePlayback() { if(video.paused) video.play().catch(function(){}); else video.pause(); }
+      play.addEventListener('click',togglePlayback);
+      video.addEventListener('click',togglePlayback);
+      video.addEventListener('play',paint); video.addEventListener('pause',paint); video.addEventListener('timeupdate',paint); video.addEventListener('loadedmetadata',paint); video.addEventListener('durationchange',paint); video.addEventListener('ended',paint);
+      progress.addEventListener('input',function(){ if(video.duration) video.currentTime=(Number(progress.value)/1000)*video.duration; });
+      mute.addEventListener('click',function(){video.muted=!video.muted;paint();});
+      fullscreen.addEventListener('click',function(){
+        if(document.fullscreenElement) document.exitFullscreen();
+        else if(shell.requestFullscreen) shell.requestFullscreen();
+      });
+      video.addEventListener('error',function(){ video.controls=true; video.setAttribute('controls','controls'); shell.classList.remove('resmax-video-shell'); controls.remove(); });
+      paint();
+    }
+    document.querySelectorAll('.post-card video').forEach(function (video) {
+      if(video.closest('.resmax-video-shell')) return;
+      var template=document.getElementById('resmax-video-controls-template');
+      if(!template || !template.content) return;
+      var shell=document.createElement('div');
+      shell.className='resmax-video-shell';
+      video.parentNode.insertBefore(shell,video);
+      shell.appendChild(video);
+      var controls=template.content.firstElementChild.cloneNode(true);
+      video.controls=false;
+      video.removeAttribute('controls');
+      video.style.accentColor='var(--accent)';
+      shell.appendChild(controls);
+      bindVideoControls(video,shell,controls);
     });
 
     /* Disqus comments: load only on a post permalink and only when configured. */
