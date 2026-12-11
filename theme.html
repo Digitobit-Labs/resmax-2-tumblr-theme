@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <!--
   RESMAX 2.0 — Tumblr theme v1.7
-  Design: Neeraj Mourya (https://neerajmourya.tumblr.com)
-  Development: Digitobit (https://digitobit.com)
-  A modern, responsive Tumblr theme for sharing stories, images, and ideas, with customizable typography, colors, background effects, and navigation.
+  Design: Neeraj Mourya
+  Development: Digitobit
+  New theme release. The original Resmax theme is intentionally untouched.
 
   Installation: Tumblr > Settings > choose blog > Custom theme > Edit HTML.
   Replace the editor contents with this file, preview, test, then save.
@@ -51,29 +51,27 @@
   <meta name="text:Journal Heading" content="Latest Stories">
   <meta name="text:Disqus Shortname" content="">
   <meta name="text:Google Analytics ID" content="">
-  <meta name="font:Site Title Font" content="Gibson">
-  <meta name="font:Site Description Font" content="Brutal Type">
-  <meta name="font:Heading Font" content="Gibson">
-  <meta name="font:Paragraph Font" content="Favorit">
+  <meta name="font:Site Title Font" content="DM Serif Display">
+  <meta name="font:Site Description Font" content="DM Sans">
+  <meta name="font:Heading Font" content="DM Serif Display">
+  <meta name="font:Paragraph Font" content="DM Sans">
   <meta name="select:Site Title Size" title="20px" content="20px">
   <meta name="select:Site Title Size" title="22px" content="22px">
   <meta name="select:Site Title Size" title="24px" content="24px">
-  <meta name="select:Site Description Size" title="14px" content="14px">
   <meta name="select:Site Description Size" title="12px" content="12px">
   <meta name="select:Site Description Size" title="13px" content="13px">
-  <meta name="select:Site Description Size" title="15px" content="15px">
-  <meta name="select:Site Description Size" title="16px" content="16px">  
+  <meta name="select:Site Description Size" title="14px" content="14px">
+  <meta name="select:Heading Size" title="20px" content="20px">
   <meta name="select:Heading Size" title="24px" content="24px">
-  <meta name="select:Heading Size" title="20px" content="20px">  
   <meta name="select:Heading Size" title="28px" content="28px">
   <meta name="select:Heading Size" title="32px" content="32px">
-  <meta name="select:Paragraph Size" title="15px" content="15px">
   <meta name="select:Paragraph Size" title="13px" content="13px">
-  <meta name="select:Paragraph Size" title="14px" content="14px">  
+  <meta name="select:Paragraph Size" title="14px" content="14px">
+  <meta name="select:Paragraph Size" title="15px" content="15px">
   <meta name="select:Paragraph Size" title="16px" content="16px">
-  <meta name="select:Background Image Blur" title="10px" content="10px">
   <meta name="select:Background Image Blur" title="6px" content="6px">
-  <meta name="select:Background Image Blur" title="0px" content="0px">  
+  <meta name="select:Background Image Blur" title="0px" content="0px">
+  <meta name="select:Background Image Blur" title="10px" content="10px">
   <meta name="select:Background Image Blur" title="16px" content="16px">
   <meta name="select:Background Image Blur" title="24px" content="24px">
   <meta name="select:Background Overlay Opacity" title="20%" content="20%">
@@ -467,18 +465,22 @@
     .link-card-label svg, .audio-label svg { width: 17px; height: 17px; }
     .link-card .post-title { font-size: 21px; }
     .audio-card { padding:18px; background:linear-gradient(140deg,var(--accent-soft-12),transparent 65%),var(--surface); }
-    .resmax-audio-player { display:flex; align-items:center; gap:12px; min-height:58px; padding:10px 12px; border:1px solid var(--line); border-radius:12px; background:var(--surface-raised); }
-    .audio-play, .audio-volume { display:grid; place-items:center; flex:0 0 36px; width:36px; height:36px; padding:0; border:0; border-radius:50%; background:var(--accent); color:#fff; cursor:pointer; }
-    .audio-play svg { width:16px; height:16px; } .audio-volume { background:transparent; color:var(--muted); } .audio-volume svg { width:19px; height:19px; }
-    .audio-track { flex:1; min-width:0; } .audio-track-meta { display:flex; justify-content:space-between; margin-bottom:5px; color:var(--muted); font-size:10px; font-variant-numeric:tabular-nums; }
-    .audio-progress { display:block; width:100%; height:4px; margin:0; accent-color:var(--accent); cursor:pointer; }
+    .resmax-audio-player { display:flex; align-items:center; gap:13px; min-height:70px; padding:12px 15px; border:1px solid var(--line); border-radius:14px; background:linear-gradient(120deg,var(--accent-soft-13),transparent 65%),var(--surface-raised); box-shadow:0 8px 24px rgba(0,0,0,.08); }
+    .resmax-audio-player[hidden] { display:none !important; }
+    .audio-play, .audio-volume { display:grid; place-items:center; flex:0 0 42px; width:42px; height:42px; padding:0; border:0; border-radius:50%; background:var(--accent); color:#fff; box-shadow:0 4px 12px var(--accent-soft-24); cursor:pointer; transition:transform .18s ease,filter .18s ease; }
+    .audio-play:hover, .audio-volume:hover { transform:translateY(-1px); filter:brightness(1.08); }
+    .audio-play:focus-visible, .audio-volume:focus-visible, .audio-progress:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+    .audio-play svg { width:17px; height:17px; } .audio-volume { flex-basis:34px; width:34px; height:34px; background:var(--control-bg); color:var(--text); box-shadow:none; } .audio-volume svg { width:17px; height:17px; }
+    .audio-track { flex:1; min-width:0; } .audio-track-meta { display:flex; justify-content:space-between; margin-bottom:8px; color:var(--muted); font-size:10px; font-variant-numeric:tabular-nums; }
+    .audio-track-name { overflow:hidden; color:var(--text); font-size:12px; font-weight:650; text-overflow:ellipsis; white-space:nowrap; }
+    .audio-progress { --audio-progress:0%; display:block; width:100%; height:5px; margin:0; border-radius:8px; appearance:none; background:linear-gradient(to right,var(--accent) var(--audio-progress),var(--line) var(--audio-progress)); cursor:pointer; }
+    .audio-progress::-webkit-slider-thumb { width:12px; height:12px; border:2px solid var(--surface-raised); border-radius:50%; appearance:none; background:var(--accent); box-shadow:0 0 0 1px var(--accent); }
+    .audio-progress::-moz-range-thumb { width:9px; height:9px; border:2px solid var(--surface-raised); border-radius:50%; background:var(--accent); box-shadow:0 0 0 1px var(--accent); }
+    .audio-fallback { margin-top:10px; }
+    .audio-fallback:empty { display:none; }
+    .audio-fallback iframe { display:block; max-width:100%; border:0; }
+    @media (max-width:480px) { .resmax-audio-player { gap:9px; padding:10px; } .audio-play { flex-basis:38px; width:38px; height:38px; } .audio-volume { display:none; } }
     .resmax-audio { display:none; }
-    .audio-player { display: flex; align-items: center; gap: 11px; }
-    .audio-play { width: 39px; height: 39px; display: grid; place-items: center; flex: 0 0 39px; border-radius: 50%; background: var(--accent); color: #fff; }
-    .audio-play svg { width: 16px; height: 16px; }
-    .audio-wave { flex: 1; height: 28px; display: flex; align-items: center; gap: 3px; overflow: hidden; }
-    .audio-wave i { width: 3px; min-width: 3px; border-radius: 4px; background: var(--accent); opacity: .7; }
-    .audio-time { color: var(--muted); font-size: 10px; }
     .photoset-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; }
     .photoset-grid a:first-child { grid-column: 1 / -1; }
     .photoset-grid img { display: block; width: 100%; height: auto; }
@@ -904,15 +906,6 @@
         {block:PermalinkPage}<div class="permalink-layout">{/block:PermalinkPage}
         <section class="post-grid" id="post-grid" aria-label="Blog posts">
           {block:Posts inlineMediaWidth="700" inlineNestedMediaWidth="700"}
-              {block:Audio}
-                <div class="post-content audio-card">
-                  <div class="audio-label">Audio</div>
-                  <div class="audio_container">{block:AudioEmbed}{AudioEmbed color="white"}{/block:AudioEmbed}</div>
-                  {block:NotReblog}{block:Caption}<div class="post-body e-content">{Caption}</div>{/block:Caption}{/block:NotReblog}
-                  {block:RebloggedFrom}<div class="reblog-list">{block:Reblogs}<div class="post-reblog-trail-item"><div class="post-reblog-header"><img class="post-avatar-image" src="{PortraitURL-64}" alt=""><a class="post-tumblelog-name" href="{Permalink}">{Username}</a></div><div class="post-body e-content">{Body}</div></div>{/block:Reblogs}</div>{/block:RebloggedFrom}
-                </div>
-              {/block:Audio}
-
           <article class="post-card {block:Text}post-text{/block:Text}{block:Photo}post-photo{/block:Photo}{block:Panorama}post-panorama{/block:Panorama}{block:Photoset}post-photoset{/block:Photoset}{block:Video}post-video{/block:Video}{block:Audio}post-audio{/block:Audio}{block:Quote}post-quote{/block:Quote}{block:Link}post-link{/block:Link}{block:Chat}post-chat{/block:Chat}{block:Answer}post-answer{/block:Answer}" id="post-{PostID}" data-post-card data-post-id="{PostID}">
             <section class="legacy-post-content">
               {block:Text}
@@ -972,7 +965,19 @@
               {block:Audio}
                 <div class="post-content audio-card">
                   <div class="audio-label">Audio</div>
-                  <div class="audio_container">{block:AudioEmbed}{AudioEmbed color="white"}{/block:AudioEmbed}</div>
+                  <div class="audio_container">
+                    <div class="resmax-audio-player" data-audio-player>
+                      <audio class="resmax-audio" src="{AudioURL}" preload="metadata"></audio>
+                      <button class="audio-play" type="button" data-audio-play aria-label="Play audio"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+                      <div class="audio-track">
+                        <div class="audio-track-name">{block:TrackName}{TrackName}{/block:TrackName}{block:NotTrackName}Audio track{/block:NotTrackName}</div>
+                        <div class="audio-track-meta"><span data-audio-current>0:00</span><span data-audio-duration>0:00</span></div>
+                        <input class="audio-progress" data-audio-progress type="range" min="0" max="1000" value="0" aria-label="Seek audio">
+                      </div>
+                      <button class="audio-volume" type="button" data-audio-mute aria-label="Mute audio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12"/></svg></button>
+                    </div>
+                    <div class="audio-fallback" data-audio-fallback>{block:AudioEmbed}{AudioEmbed color="white"}{/block:AudioEmbed}</div>
+                  </div>
                   {block:NotReblog}{block:Caption}<div class="post-body e-content">{Caption}</div>{/block:Caption}{/block:NotReblog}
                   {block:RebloggedFrom}<div class="reblog-list">{block:Reblogs}<div class="post-reblog-trail-item"><div class="post-reblog-header"><img class="post-avatar-image" src="{PortraitURL-64}" alt=""><a class="post-tumblelog-name" href="{Permalink}">{Username}</a></div><div class="post-body e-content">{Body}</div></div>{/block:Reblogs}</div>{/block:RebloggedFrom}
                 </div>
@@ -1051,7 +1056,7 @@
         {block:PermalinkPage}<section class="disqus-area" aria-label="Comments"><h2 class="post-title">Comments</h2><div id="disqus_thread" data-post-id="{PostID}"></div><noscript>Please enable JavaScript to view comments powered by Disqus.</noscript></section>{/block:PermalinkPage}
         <nav class="pagination" aria-label="Pagination">{block:PreviousPage}<a href="{PreviousPage}">← Newer posts</a>{/block:PreviousPage}{block:NextPage}<a href="{NextPage}">Older posts →</a>{/block:NextPage}</nav>
       </div>
-      <footer class="site-footer">Designed by <a href="https://neerajmourya.tumblr.com">Neeraj Mourya</a> · Developed by <a href="https://digitobit.com" target="_blank" rel="noopener noreferrer">Digitobit</a> · <a href="{RSS}">RSS</a></footer>
+      <footer class="site-footer">Designed by Neeraj Mourya · Developed by <a href="https://digitobit.com" target="_blank" rel="noopener noreferrer">Digitobit</a> · <a href="{RSS}">RSS</a></footer>
     </main>
   </div>
 
@@ -1208,17 +1213,25 @@
       var progress = player.querySelector('[data-audio-progress]');
       var current = player.querySelector('[data-audio-current]');
       var duration = player.querySelector('[data-audio-duration]');
+      var fallback = player.parentNode.querySelector('[data-audio-fallback]');
       if (!audio || !play || !progress) return;
+      if (!audio.getAttribute('src') || !audio.getAttribute('src').trim()) {
+        player.hidden = true;
+        return;
+      }
+      if (fallback) fallback.hidden = true;
       function clock(value) { if (!isFinite(value)) return '0:00'; var m=Math.floor(value/60), s=Math.floor(value%60); return m+':'+(s<10?'0':'')+s; }
       function paint() {
         if (current) current.textContent=clock(audio.currentTime);
         if (duration) duration.textContent=clock(audio.duration);
         progress.value=audio.duration ? Math.round(audio.currentTime/audio.duration*1000) : 0;
+        progress.style.setProperty('--audio-progress', (Number(progress.value)/10)+'%');
         play.setAttribute('aria-label',audio.paused?'Play audio':'Pause audio');
         play.innerHTML=audio.paused?'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>':'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg>';
       }
       play.addEventListener('click',function(){ if(audio.paused) audio.play().catch(function(){}); else audio.pause(); });
       audio.addEventListener('play',paint); audio.addEventListener('pause',paint); audio.addEventListener('timeupdate',paint); audio.addEventListener('loadedmetadata',paint); audio.addEventListener('ended',paint);
+      audio.addEventListener('error',function(){ player.hidden=true; if(fallback) fallback.hidden=false; });
       progress.addEventListener('input',function(){ if(audio.duration) audio.currentTime=(Number(progress.value)/1000)*audio.duration; });
       if(mute) mute.addEventListener('click',function(){audio.muted=!audio.muted;mute.setAttribute('aria-label',audio.muted?'Unmute audio':'Mute audio');mute.style.color=audio.muted?'var(--accent)':'var(--muted)';});
       paint();
