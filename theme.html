@@ -46,8 +46,28 @@
   <meta name="text:GitHub URL" content="">
   <meta name="text:Website URL" content="">
   <meta name="text:Disqus Shortname" content="">
-  <meta name="text:Footer Credit" content="Designed by Neeraj Mourya · Developed by Digitobit">
+  <meta name="text:Google Analytics ID" content="">
+  <meta name="text:Journal Heading" content="Latest Stories">
+  <meta name="font:Site Title Font" content="DM Serif Display">
+  <meta name="font:Site Description Font" content="DM Sans">
+  <meta name="font:Heading Font" content="DM Serif Display">
+  <meta name="font:Paragraph Font" content="DM Sans">
+  <meta name="select:Site Title Size" title="20px" content="20px">
+  <meta name="select:Site Title Size" title="22px" content="22px">
+  <meta name="select:Site Title Size" title="24px" content="24px">
+  <meta name="select:Site Description Size" title="12px" content="12px">
+  <meta name="select:Site Description Size" title="13px" content="13px">
+  <meta name="select:Site Description Size" title="14px" content="14px">
+  <meta name="select:Heading Size" title="20px" content="20px">
+  <meta name="select:Heading Size" title="24px" content="24px">
+  <meta name="select:Heading Size" title="28px" content="28px">
+  <meta name="select:Heading Size" title="32px" content="32px">
+  <meta name="select:Paragraph Size" title="13px" content="13px">
+  <meta name="select:Paragraph Size" title="14px" content="14px">
+  <meta name="select:Paragraph Size" title="15px" content="15px">
+  <meta name="select:Paragraph Size" title="16px" content="16px">
   <meta name="if:Show Search" content="1">
+  <meta name="if:Show Archive Link" content="1">
   <meta name="if:Show Social Links" content="1">
   <meta name="if:Show Post Dates" content="1">
   <meta name="if:Show Post Tags" content="1">
@@ -66,6 +86,14 @@
       --radius: 12px;
       --font-ui: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --font-display: 'DM Serif Display', Georgia, serif;
+      --font-site-title: {font:Site Title Font};
+      --font-site-description: {font:Site Description Font};
+      --font-headings: {font:Heading Font};
+      --font-paragraphs: {font:Paragraph Font};
+      --size-site-title: {select:Site Title Size};
+      --size-site-description: {select:Site Description Size};
+      --size-headings: {select:Heading Size};
+      --size-paragraphs: {select:Paragraph Size};
       --bg: {color:Dark Background};
       --surface: {color:Dark Surface};
       --surface-raised: #1d2026;
@@ -139,6 +167,8 @@
     a { color: inherit; text-decoration: none; }
     a:hover { color: var(--accent); }
     button, input { font: inherit; }
+    p, .post-body { font-family: var(--font-paragraphs); font-size: var(--size-paragraphs); }
+    h1, h2, h3, .page-title, .post-title, .npf-content .post-heading1, .npf-content .post-heading2 { font-family: var(--font-headings); font-size: var(--size-headings); }
     button { color: inherit; }
     img, video, iframe { max-width: 100%; }
     img { height: auto; }
@@ -160,9 +190,9 @@
     .brand-subtitle { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: 1.5px; }
     .profile { text-align: center; margin-top:50px; padding: 0 3px 24px; border-bottom: 1px solid var(--line); }
     .avatar { display: block; width: 96px; height: 96px; margin: 0 auto 13px; border: 1px solid var(--line); border-radius: 50%; object-fit: cover; background: var(--surface-raised); }
-    .profile-title { margin: 0; font-size: 20px; line-height: 1.25; font-weight: 800; letter-spacing: -.55px; }
+    .profile-title { margin: 0; font-family: var(--font-site-title); font-size: var(--size-site-title); line-height: 1.25; font-weight: 800; letter-spacing: -.55px; }
     .profile-role { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
-    .profile-description { max-width: 220px; margin: 14px auto 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .profile-description { max-width: 220px; margin: 14px auto 0; color: var(--muted); font-family: var(--font-site-description); font-size: var(--size-site-description); line-height: 1.55; }
     .social-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 17px; }
     .social-link, .icon-button { width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--soft-line); border-radius: 9px; background: var(--control-bg); color: var(--muted); transition: .18s ease; }
     .social-link:hover, .icon-button:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
@@ -203,8 +233,9 @@
     .sidebar-toggle { display: inline-flex; flex: 0 0 36px; }
     .content-wrap { width: min(100%, 1500px); margin: 0 auto; padding: 30px 34px 70px; }
     .page-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 23px; }
+    .tag-page .journal-heading { display:none; }
     .eyebrow { margin: 0 0 5px; color: var(--accent); font-size: 10px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; }
-    .page-title { margin: 0; font-family: var(--font-display); font-size: clamp(25px, 3vw, 34px); font-weight: 400; letter-spacing: -.45px; }
+    .page-title { margin: 0; font-family: var(--font-headings); font-size: var(--size-headings); font-weight: 400; letter-spacing: -.45px; }
     .page-description { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
      .post-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--grid-gap); align-items: start; }
     .post-grid.masonry-active { display: block; position: relative; width: 100%; }
@@ -704,9 +735,19 @@
     article.post-link .link-author { padding-bottom: 14px; }
     article.post-link .post-body { padding: 13px 15px 12px !important; }
 
+    /* Customizer typography controls apply consistently across the theme. */
+    .profile-title, .mobile-blog-title { font-family: var(--font-site-title); font-size: var(--size-site-title); }
+    .profile-description { font-family: var(--font-site-description); font-size: var(--size-site-description); }
+    h1, h2, h3, .page-title, .post-title, .npf-content h1, .npf-content h2, .npf-content h3,
+    .npf-content .post-heading1, .npf-content .post-heading2 { font-family: var(--font-headings); font-size: var(--size-headings); }
+    p, .post-body, .npf-content p { font-family: var(--font-paragraphs); font-size: var(--size-paragraphs); }
+    .top-search { position:absolute; z-index:2; top:calc(100% + 8px); right:34px; width:min(360px, calc(100vw - 40px)); margin:0; padding:8px; border:1px solid var(--line); border-radius:10px; background:var(--surface); box-shadow:var(--shadow); }
+    .top-search[hidden] { display:none !important; }
+    .top-search input { background:var(--control-bg); }
+
   </style>
 </head>
-<body class="{block:PermalinkPage}permalink-page{/block:PermalinkPage}" data-disqus-shortname="{text:Disqus Shortname}">
+<body class="{block:PermalinkPage}permalink-page{/block:PermalinkPage}{block:TagPage} tag-page{/block:TagPage}" data-disqus-shortname="{text:Disqus Shortname}" data-ga-measurement-id="{text:Google Analytics ID}">
   <a class="skip-link" href="#main-content">Skip to content</a>
   <div class="site-shell">
     <!-- Desktop sidebar -->
@@ -730,7 +771,7 @@
       <nav class="side-nav" aria-label="Primary navigation">
         <a class="nav-link {block:IndexPage}is-current{/block:IndexPage}" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg>Home</a>        
         {block:HasPages}{block:Pages}<a class="nav-link" href="{URL}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>{Label}</a>{/block:Pages}{/block:HasPages}
-        <a class="nav-link" href="/archive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18"/></svg>Archive</a>               
+        {block:IfShowArchiveLink}<a class="nav-link" href="/archive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18"/></svg>Archive</a>{/block:IfShowArchiveLink}
         {block:AskEnabled}<a class="nav-link" href="/ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v12H8l-4 4z"/><path d="M8 9h8m-8 4h5"/></svg>{AskLabel}</a>{/block:AskEnabled}                
       </nav>
       {block:IfShowSearch}<form class="search-form" action="/search" method="get" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input type="search" name="q" value="{SearchQuery}" placeholder="Search this blog…" aria-label="Search this blog"></form>{/block:IfShowSearch}
@@ -755,18 +796,18 @@
         <h2 class="profile-title">{Title}</h2>
         <p class="profile-role">{text:Profile Role}</p>
         {block:Description}<p class="profile-description">{Description}</p>{/block:Description}
-        <div class="social-links" aria-label="Social links">
+        {block:IfShowSocialLinks}<div class="social-links" aria-label="Social links">
           {block:IfFacebookURL}<a class="social-link" href="{text:Facebook URL}" aria-label="Facebook" target="_blank" rel="noopener noreferrer">f</a>{/block:IfFacebookURL}
           {block:IfInstagramURL}<a class="social-link" href="{text:Instagram URL}" aria-label="Instagram" target="_blank" rel="noopener noreferrer">◎</a>{/block:IfInstagramURL}
           {block:IfGitHubURL}<a class="social-link" href="{text:GitHub URL}" aria-label="GitHub" target="_blank" rel="noopener noreferrer">⌘</a>{/block:IfGitHubURL}
           {block:IfYouTubeURL}<a class="social-link" href="{text:YouTube URL}" aria-label="YouTube" target="_blank" rel="noopener noreferrer">▶</a>{/block:IfYouTubeURL}
           {block:IfLinkedInURL}<a class="social-link" href="{text:LinkedIn URL}" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">in</a>{/block:IfLinkedInURL}
-        </div>
+        </div>{/block:IfShowSocialLinks}
       </div>
       <nav class="side-nav" aria-label="Mobile primary navigation">
         <a class="nav-link {block:IndexPage}is-current{/block:IndexPage}" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>                
         {block:HasPages}{block:Pages}<a class="nav-link" href="{URL}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><span>{Label}</span></a>{/block:Pages}{/block:HasPages}
-        <a class="nav-link" href="/archive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18"/></svg><span>Archive</span></a>        
+        {block:IfShowArchiveLink}<a class="nav-link" href="/archive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18"/></svg><span>Archive</span></a>{/block:IfShowArchiveLink}
         {block:AskEnabled}<a class="nav-link" href="/ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16v12H8l-4 4z"/><path d="M8 9h8m-8 4h5"/></svg><span>{AskLabel}</span></a>{/block:AskEnabled}
       </nav>
       {block:IfShowSearch}<form class="search-form drawer-search" action="/search" method="get" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input type="search" name="q" value="{SearchQuery}" placeholder="Search this blog…" aria-label="Search this blog"></form>{/block:IfShowSearch}
@@ -782,19 +823,20 @@
         <nav class="top-nav" aria-label="Top navigation">
           <a class="{block:IndexPage}is-current{/block:IndexPage}" href="/">Home</a>                    
           {block:HasPages}{block:Pages}<a href="{URL}">{Label}</a>{/block:Pages}{/block:HasPages}
-          <a href="/archive">Archive</a>          
+          {block:IfShowArchiveLink}<a href="/archive">Archive</a>{/block:IfShowArchiveLink}
           {block:AskEnabled}<a href="/ask">Contact</a>{/block:AskEnabled}
         </nav>
         <div class="top-actions">
-          <button class="icon-button" type="button" aria-label="Focus search" data-focus-search><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>
+          {block:IfShowSearch}<button class="icon-button" type="button" aria-label="Open search" aria-expanded="false" aria-controls="desktop-search" data-focus-search><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>{/block:IfShowSearch}
           <button class="icon-button" type="button" data-theme-switch aria-label="Toggle light and dark appearance" role="switch" aria-checked="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button>
         </div>
+        {block:IfShowSearch}<form class="search-form top-search" id="desktop-search" action="/search" method="get" role="search" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input type="search" name="q" value="{SearchQuery}" placeholder="Search this blog…" aria-label="Search this blog"></form>{/block:IfShowSearch}
       </header>
       <header class="mobile-topbar">
         <button class="icon-button sidebar-toggle" data-sidebar-toggle type="button" aria-label="Open sidebar" aria-controls="blog-sidebar mobile-drawer" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h18v14H3zM9 5v14"/></svg></button>
         <a class="mobile-blog-identity" href="/" aria-label="{Title} home">{block:ShowAvatar}<img class="mobile-blog-avatar" src="{PortraitURL-64}" alt="">{/block:ShowAvatar}<span class="mobile-blog-title">{Title}</span></a>
         <div class="mobile-top-actions">
-          <button class="icon-button" type="button" aria-label="Focus search" data-focus-search><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>
+          {block:IfShowSearch}<button class="icon-button" type="button" aria-label="Focus search" data-focus-search><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>{/block:IfShowSearch}
           <button class="icon-button" type="button" data-theme-switch aria-label="Toggle light and dark appearance" role="switch" aria-checked="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button>
         </div>
       </header>
@@ -802,7 +844,7 @@
       <div class="content-wrap">
         {block:SearchPage}<div class="page-heading"><div><p class="eyebrow">Search results</p><h1 class="page-title">{SearchQuery}</h1></div></div>{/block:SearchPage}
         {block:TagPage}<div class="page-heading"><div><p class="eyebrow">Browsing tag</p><h1 class="page-title">#{Tag}</h1></div></div>{/block:TagPage}
-        {block:IndexPage}<div class="page-heading"><div><p class="eyebrow">The journal</p><h1 class="page-title">Latest stories</h1><p class="page-description">Ideas, images and notes from this blog.</p></div></div>{/block:IndexPage}
+        {block:IndexPage}<div class="page-heading journal-heading"><div><p class="eyebrow">The journal</p><h1 class="page-title">{text:Journal Heading}</h1></div></div>{/block:IndexPage}
 
         {block:PermalinkPage}<div class="permalink-layout">{/block:PermalinkPage}
         <section class="post-grid" id="post-grid" aria-label="Blog posts">
@@ -954,7 +996,7 @@
         {block:PermalinkPage}<section class="disqus-area" aria-label="Comments"><h2 class="post-title">Comments</h2><div id="disqus_thread" data-post-id="{PostID}"></div><noscript>Please enable JavaScript to view comments powered by Disqus.</noscript></section>{/block:PermalinkPage}
         <nav class="pagination" aria-label="Pagination">{block:PreviousPage}<a href="{PreviousPage}">← Newer posts</a>{/block:PreviousPage}{block:NextPage}<a href="{NextPage}">Older posts →</a>{/block:NextPage}</nav>
       </div>
-      <footer class="site-footer">{text:Footer Credit} · <a href="https://digitobit.com" target="_blank" rel="noopener noreferrer">Digitobit</a> · <a href="{RSS}">RSS</a></footer>
+      <footer class="site-footer">Designed by Neeraj Mourya · Developed by <a href="https://digitobit.com" target="_blank" rel="noopener noreferrer">Digitobit</a> · <a href="{RSS}">RSS</a></footer>
     </main>
   </div>
 
@@ -1049,14 +1091,33 @@
     });
     if (drawer) drawer.querySelectorAll('a[href]').forEach(function (link) { link.addEventListener('click', closeDrawer); });
 
-    /* Search affordance: focus the desktop sidebar search or mobile drawer search. */
+    /* Desktop search opens its own visible form; compact layouts use the drawer search. */
     document.querySelectorAll('[data-focus-search]').forEach(function (button) {
       button.addEventListener('click', function () {
-        if (window.matchMedia('(max-width: 640px)').matches) openDrawer();
-        window.setTimeout(function () {
-          var input = document.querySelector('.drawer-search input') || document.querySelector('.search-form input');
-          if (input) input.focus();
-        }, 80);
+        if (window.matchMedia('(max-width: 640px)').matches) {
+          openDrawer();
+          window.setTimeout(function () {
+            var drawerInput = document.querySelector('.drawer-search input');
+            if (drawerInput) drawerInput.focus();
+          }, 80);
+          return;
+        }
+        var search = document.getElementById('desktop-search');
+        if (!search) return;
+        var opening = search.hidden;
+        search.hidden = !opening;
+        button.setAttribute('aria-expanded', String(opening));
+        if (opening) search.querySelector('input').focus();
+      });
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape') return;
+      var search = document.getElementById('desktop-search');
+      if (!search || search.hidden) return;
+      search.hidden = true;
+      document.querySelectorAll('.topbar [data-focus-search]').forEach(function (button) {
+        button.setAttribute('aria-expanded', 'false');
+        button.focus();
       });
     });
 
@@ -1313,6 +1374,21 @@
       }
     }
   }());
+  </script>
+  <script>
+    (function () {
+      var measurementId = document.body.getAttribute('data-ga-measurement-id') || '';
+      if (!/^G-[A-Z0-9]{10}$/i.test(measurementId)) return;
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      window.gtag = gtag;
+      gtag('js', new Date());
+      gtag('config', measurementId);
+      var script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(measurementId);
+      document.head.appendChild(script);
+    }());
   </script>
 </body>
 </html>
