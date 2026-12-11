@@ -966,8 +966,7 @@
                 <div class="post-content audio-card">
                   <div class="audio-label">Audio</div>
                   <div class="audio_container">
-                    <div class="resmax-audio-player" data-audio-player>
-                      <audio class="resmax-audio" src="{AudioURL}" preload="metadata"></audio>
+                    <div class="resmax-audio-player" data-audio-player hidden>
                       <button class="audio-play" type="button" data-audio-play aria-label="Play audio"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
                       <div class="audio-track">
                         <div class="audio-track-name">{block:TrackName}{TrackName}{/block:TrackName}{block:NotTrackName}Audio track{/block:NotTrackName}</div>
@@ -1205,9 +1204,9 @@
     window.addEventListener('resize', syncSidebarToggle, { passive: true });
     syncSidebarToggle();
 
-    /* Custom native HTML5 audio controls. AudioURL is supplied by Tumblr. */
+    /* Upgrade Tumblr's native audio element with theme-colored controls. */
     document.querySelectorAll('[data-audio-player]').forEach(function (player) {
-      var audio = player.querySelector('audio');
+      var audio = player.querySelector('audio') || player.parentNode.querySelector('[data-audio-fallback] audio');
       var play = player.querySelector('[data-audio-play]');
       var mute = player.querySelector('[data-audio-mute]');
       var progress = player.querySelector('[data-audio-progress]');
@@ -1215,10 +1214,13 @@
       var duration = player.querySelector('[data-audio-duration]');
       var fallback = player.parentNode.querySelector('[data-audio-fallback]');
       if (!audio || !play || !progress) return;
-      if (!audio.getAttribute('src') || !audio.getAttribute('src').trim()) {
+      if (!audio) {
         player.hidden = true;
         return;
       }
+      audio.controls = false;
+      audio.removeAttribute('controls');
+      player.hidden = false;
       if (fallback) fallback.hidden = true;
       function clock(value) { if (!isFinite(value)) return '0:00'; var m=Math.floor(value/60), s=Math.floor(value%60); return m+':'+(s<10?'0':'')+s; }
       function paint() {
@@ -1231,7 +1233,7 @@
       }
       play.addEventListener('click',function(){ if(audio.paused) audio.play().catch(function(){}); else audio.pause(); });
       audio.addEventListener('play',paint); audio.addEventListener('pause',paint); audio.addEventListener('timeupdate',paint); audio.addEventListener('loadedmetadata',paint); audio.addEventListener('ended',paint);
-      audio.addEventListener('error',function(){ player.hidden=true; if(fallback) fallback.hidden=false; });
+      audio.addEventListener('error',function(){ audio.controls=true; audio.setAttribute('controls','controls'); player.hidden=true; if(fallback) fallback.hidden=false; });
       progress.addEventListener('input',function(){ if(audio.duration) audio.currentTime=(Number(progress.value)/1000)*audio.duration; });
       if(mute) mute.addEventListener('click',function(){audio.muted=!audio.muted;mute.setAttribute('aria-label',audio.muted?'Unmute audio':'Mute audio');mute.style.color=audio.muted?'var(--accent)':'var(--muted)';});
       paint();
