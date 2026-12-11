@@ -533,11 +533,10 @@
     .mobile-backdrop { position: fixed; inset: 0; z-index: 80; visibility: hidden; opacity: 0; background: rgba(0,0,0,.58); transition: opacity .22s ease, visibility .22s ease; }
     .mobile-drawer { position: fixed; inset: 0 auto 0 0; z-index: 90; width: min(86vw, 340px); padding: 24px 22px; overflow-y: auto; background: var(--surface); border-right: 1px solid var(--line); transform: translateX(-102%); transition: transform .25s cubic-bezier(.2,.7,.2,1); box-shadow: 18px 0 45px rgba(0,0,0,.2); }
     .drawer-open .mobile-backdrop { visibility: visible; opacity: 1; }
-    .drawer-open .mobile-drawer { transform: translateX(0); }
-    .drawer-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
+    .drawer-open .mobile-drawer { transform: translateX(0); }    
     .drawer-close { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 9px; background: var(--control-bg); cursor: pointer; }
     .drawer-close svg { width: 18px; height: 18px; }
-    .drawer-profile { text-align: center; padding: 5px 0 20px; border-bottom: 1px solid var(--line); }
+    .drawer-profile { text-align: center; margin-top:50px; padding: 5px 0 20px; border-bottom: 1px solid var(--line); }
     .drawer-profile .avatar { width: 82px; height: 82px; }
     .drawer-profile .profile-title { font-size: 18px; }
     .drawer-profile .profile-description { margin-top: 10px; }
@@ -733,8 +732,7 @@
         {/block:IfShowSocialLinks}
       </div>
       <nav class="side-nav" aria-label="Primary navigation">
-        <a class="nav-link {block:IndexPage}is-current{/block:IndexPage}" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg>Home</a>
-        <a class="nav-link {block:TagPage}is-current{/block:TagPage}" href="/archive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 13 11 22l-9-9V3h10z"/><circle cx="7" cy="7" r="1"/></svg>Tags &amp; archive</a>
+        <a class="nav-link {block:IndexPage}is-current{/block:IndexPage}" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg>Home</a>        
         <a class="nav-link" href="/archive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18"/></svg>Archive</a>
         {block:HasPages}{block:Pages}<a class="nav-link" href="{URL}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>{Label}</a>{/block:Pages}{/block:HasPages}
         {block:AskEnabled}<a class="nav-link" href="/ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v12H8l-4 4z"/><path d="M8 9h8m-8 4h5"/></svg>{AskLabel}</a>{/block:AskEnabled}
@@ -756,10 +754,7 @@
     <!-- Mobile off-canvas drawer -->
     <div class="mobile-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
     <aside class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation" aria-hidden="true">
-      <div class="drawer-header">
-        <a class="brand" href="/" style="margin:0"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M5 8h32L25 20h13L12 43l8-18H8l12-10H5z"/></svg><span><span class="brand-name">Resmax 2.0</span><span class="brand-subtitle">TUMBLR THEME</span></span></a>
-        <button class="drawer-close" id="drawer-close" type="button" aria-label="Close navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
-      </div>
+      
       <div class="drawer-profile">
         <img class="avatar" src="{PortraitURL-128}" alt="{Title}" loading="lazy">
         <h2 class="profile-title">{Title}</h2>
@@ -774,8 +769,7 @@
         </div>
       </div>
       <nav class="side-nav" aria-label="Mobile primary navigation">
-        <a class="nav-link {block:IndexPage}is-current{/block:IndexPage}" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
-        <a class="nav-link" href="/tagged/design"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 13 11 22l-9-9V3h10z"/><circle cx="7" cy="7" r="1"/></svg><span>Tags</span></a>
+        <a class="nav-link {block:IndexPage}is-current{/block:IndexPage}" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>        
         <a class="nav-link" href="/archive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18"/></svg><span>Archive</span></a>
         {block:HasPages}{block:Pages}<a class="nav-link" href="{URL}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><span>{Label}</span></a>{/block:Pages}{/block:HasPages}
         {block:AskEnabled}<a class="nav-link" href="/ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16v12H8l-4 4z"/><path d="M8 9h8m-8 4h5"/></svg><span>{AskLabel}</span></a>{/block:AskEnabled}
