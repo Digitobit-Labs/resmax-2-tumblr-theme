@@ -38,6 +38,9 @@
   <meta name="color:Light Surface" content="#ffffff">
   <meta name="color:Dark Text" content="#f4f3f1">
   <meta name="color:Light Text" content="#202127">
+  <meta name="color:Dark Overlay Color" content="#101114">
+  <meta name="color:Light Overlay Color" content="#f4f3f0">
+  <meta name="image:Background Image" content="">
   <meta name="text:Facebook URL" content="">
   <meta name="text:Instagram URL" content="">
   <meta name="text:YouTube URL" content="">
@@ -66,6 +69,36 @@
   <meta name="select:Paragraph Size" title="14px" content="14px">
   <meta name="select:Paragraph Size" title="15px" content="15px">
   <meta name="select:Paragraph Size" title="16px" content="16px">
+  <meta name="select:Background Image Blur" title="6px" content="6px">
+  <meta name="select:Background Image Blur" title="0px" content="0px">
+  <meta name="select:Background Image Blur" title="10px" content="10px">
+  <meta name="select:Background Image Blur" title="16px" content="16px">
+  <meta name="select:Background Image Blur" title="24px" content="24px">
+  <meta name="select:Background Overlay Opacity" title="20%" content="20%">
+  <meta name="select:Background Overlay Opacity" title="0%" content="0%">
+  <meta name="select:Background Overlay Opacity" title="10%" content="10%">
+  <meta name="select:Background Overlay Opacity" title="30%" content="30%">
+  <meta name="select:Background Overlay Opacity" title="45%" content="45%">
+  <meta name="select:Header Blur" title="18px" content="18px">
+  <meta name="select:Header Blur" title="0px" content="0px">
+  <meta name="select:Header Blur" title="8px" content="8px">
+  <meta name="select:Header Blur" title="12px" content="12px">
+  <meta name="select:Header Blur" title="24px" content="24px">
+  <meta name="select:Header Overlay Opacity" title="84%" content="84%">
+  <meta name="select:Header Overlay Opacity" title="65%" content="65%">
+  <meta name="select:Header Overlay Opacity" title="75%" content="75%">
+  <meta name="select:Header Overlay Opacity" title="90%" content="90%">
+  <meta name="select:Header Overlay Opacity" title="96%" content="96%">
+  <meta name="select:Sidebar Blur" title="18px" content="18px">
+  <meta name="select:Sidebar Blur" title="0px" content="0px">
+  <meta name="select:Sidebar Blur" title="8px" content="8px">
+  <meta name="select:Sidebar Blur" title="12px" content="12px">
+  <meta name="select:Sidebar Blur" title="24px" content="24px">
+  <meta name="select:Sidebar Overlay Opacity" title="84%" content="84%">
+  <meta name="select:Sidebar Overlay Opacity" title="65%" content="65%">
+  <meta name="select:Sidebar Overlay Opacity" title="75%" content="75%">
+  <meta name="select:Sidebar Overlay Opacity" title="90%" content="90%">
+  <meta name="select:Sidebar Overlay Opacity" title="96%" content="96%">
   <meta name="if:Display Search" content="1">
   <meta name="if:Display Archive Link" content="1">
   <meta name="if:Display Social Links" content="1">
@@ -90,6 +123,20 @@
       --font-site-description: {font:Site Description Font};
       --font-headings: {font:Heading Font};
       --font-paragraphs: {font:Paragraph Font};
+      --dark-overlay-color: {color:Dark Overlay Color};
+      --light-overlay-color: {color:Light Overlay Color};
+      --glass-overlay-color: var(--dark-overlay-color);
+      --page-image-overlay-fallback: rgba(16,17,20,.2);
+      --background-image-blur: {select:Background Image Blur};
+      --background-overlay-opacity: {select:Background Overlay Opacity};
+      --header-blur: {select:Header Blur};
+      --header-overlay-opacity: {select:Header Overlay Opacity};
+      --sidebar-blur: {select:Sidebar Blur};
+      --sidebar-overlay-opacity: {select:Sidebar Overlay Opacity};
+      --header-panel-bg: var(--header-bg);
+      --sidebar-panel-bg: var(--surface);
+      --header-panel-blur: 18px;
+      --sidebar-panel-blur: 0px;
       --size-site-title: {select:Site Title Size};
       --size-site-description: {select:Site Description Size};
       --size-headings: {select:Heading Size};
@@ -127,6 +174,8 @@
       --control-bg: rgba(20,22,28,.045);
       --tag-bg: color-mix(in srgb, var(--accent) 14%, transparent);
       --tag-text: var(--accent);
+      --glass-overlay-color: var(--light-overlay-color);
+      --page-image-overlay-fallback: rgba(244,243,240,.2);
     }
     @media (prefers-color-scheme: light) {
       html:not([data-theme="dark"]) {
@@ -142,6 +191,8 @@
         --control-bg: rgba(20,22,28,.045);
         --tag-bg: color-mix(in srgb, var(--accent) 14%, transparent);
         --tag-text: var(--accent);
+        --glass-overlay-color: var(--light-overlay-color);
+        --page-image-overlay-fallback: rgba(244,243,240,.2);
       }
     }
     @supports (color: color-mix(in srgb, #000 10%, transparent)) {
@@ -176,10 +227,26 @@
     .skip-link { position: fixed; z-index: 1000; top: 12px; left: 12px; padding: 10px 14px; transform: translateY(-150%); background: var(--accent); color: #fff; border-radius: 8px; }
     .skip-link:focus { transform: translateY(0); }
     .site-shell { min-height: 100vh; }
+    body.has-background-image { position: relative; isolation: isolate; background: var(--bg); }
+    body.has-background-image::before {
+      position: fixed; z-index: 0; inset: -36px; content: '';
+      background-color: var(--bg);
+      background-image: linear-gradient(var(--page-image-overlay-fallback), var(--page-image-overlay-fallback)), url('{image:Background Image}');
+      background-position: center; background-size: cover; background-repeat: no-repeat;
+      filter: blur(var(--background-image-blur)); pointer-events: none;
+    }
+    body.has-background-image .site-shell { position: relative; z-index: 1; }
+    body.has-background-image { --header-panel-blur: var(--header-blur); --sidebar-panel-blur: var(--sidebar-blur); }
+    @supports (background-color: color-mix(in srgb, #000 10%, transparent)) {
+      body.has-background-image { --page-image-overlay: color-mix(in srgb, var(--glass-overlay-color) var(--background-overlay-opacity), transparent); }
+      body.has-background-image::before { background-image: linear-gradient(var(--page-image-overlay), var(--page-image-overlay)), url('{image:Background Image}'); }
+      body.has-background-image { --header-panel-bg: color-mix(in srgb, var(--glass-overlay-color) var(--header-overlay-opacity), transparent); --sidebar-panel-bg: color-mix(in srgb, var(--glass-overlay-color) var(--sidebar-overlay-opacity), transparent); }
+    }
     .sidebar {
       position: fixed; inset: 0 auto 0 0; z-index: 50; width: var(--sidebar-width);
       display: flex; flex-direction: column; padding: 30px 24px 24px;
-      overflow-y: auto; background: var(--surface); border-right: 1px solid var(--line);
+      overflow-y: auto; background: var(--sidebar-panel-bg); border-right: 1px solid var(--line);
+      backdrop-filter: blur(var(--sidebar-panel-blur)); -webkit-backdrop-filter: blur(var(--sidebar-panel-blur));
       transition: transform .24s ease;
     }
     body.sidebar-collapsed .sidebar { transform: translateX(-102%); }
@@ -220,7 +287,7 @@
     .theme-switch-thumb svg { width: 10px; height: 10px; }
     .system-mode { padding: 0; border: 0; background: none; color: var(--muted); font-size: 10px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
     .main-area { min-height: 100vh; margin-left: var(--sidebar-width); }
-    .topbar { position: sticky; top: 0; z-index: 30; height: 76px; display: flex; align-items: center; justify-content: space-between; padding: 0 34px; background: var(--header-bg); border-bottom: 1px solid var(--line); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+    .topbar { position: sticky; top: 0; z-index: 30; height: 76px; display: flex; align-items: center; justify-content: space-between; padding: 0 34px; background: var(--header-panel-bg); border-bottom: 1px solid var(--line); backdrop-filter: blur(var(--header-panel-blur)); -webkit-backdrop-filter: blur(var(--header-panel-blur)); }
     .topbar-brand { display: none; align-items: center; gap: 9px; font-size: 16px; font-weight: 800; }
     .topbar-brand .brand-mark { width: 29px; height: 29px; flex-basis: 29px; }
     .top-nav { display: flex; align-items: center; gap: 31px; height: 100%; margin: 0 auto; }
@@ -603,7 +670,7 @@
     }
     @media (max-width: 640px) {
       .topbar { display: none; }
-      .mobile-topbar { position: sticky; top: 0; z-index: 35; height: 60px; display: flex; align-items: center; justify-content: space-between; padding: 0 15px; background: var(--header-bg); border-bottom: 1px solid var(--line); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+      .mobile-topbar { position: sticky; top: 0; z-index: 35; height: 60px; display: flex; align-items: center; justify-content: space-between; padding: 0 15px; background: var(--header-panel-bg); border-bottom: 1px solid var(--line); backdrop-filter: blur(var(--header-panel-blur)); -webkit-backdrop-filter: blur(var(--header-panel-blur)); }
       .mobile-blog-identity { min-width:0; max-width:calc(100% - 120px); display:flex; align-items:center; gap:9px; margin:0 auto; color:var(--text); font-size:15px; font-weight:750; }
        .mobile-blog-avatar { display:block; width:32px; height:32px; flex:0 0 32px; border-radius:50%; object-fit:cover; background:var(--surface-raised); }
        .mobile-blog-title { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
@@ -747,7 +814,7 @@
 
   </style>
 </head>
-<body class="{block:PermalinkPage}permalink-page{/block:PermalinkPage}{block:TagPage} tag-page{/block:TagPage}" data-disqus-shortname="{text:Disqus Shortname}" data-ga-measurement-id="{text:Google Analytics ID}">
+<body class="{block:PermalinkPage}permalink-page{/block:PermalinkPage}{block:TagPage} tag-page{/block:TagPage}{block:IfBackgroundImageImage} has-background-image{/block:IfBackgroundImageImage}" data-disqus-shortname="{text:Disqus Shortname}" data-ga-measurement-id="{text:Google Analytics ID}">
   <a class="skip-link" href="#main-content">Skip to content</a>
   <div class="site-shell">
     <!-- Desktop sidebar -->
