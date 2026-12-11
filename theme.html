@@ -754,8 +754,8 @@
     <aside class="sidebar" id="blog-sidebar" aria-label="Blog sidebar">
       <div class="profile">
         {block:ShowAvatar}<img class="avatar" src="{PortraitURL-128}" alt="{Title}" loading="lazy">{/block:ShowAvatar}
-        <h1 class="profile-title">{Title}</h1>
-        {block:Description}<p class="profile-description">{Description}</p>{/block:Description}
+        {block:ShowTitle}<h1 class="profile-title">{Title}</h1>{/block:ShowTitle}
+        {block:ShowDescription}{block:Description}<p class="profile-description">{Description}</p>{/block:Description}{/block:ShowDescription}
         <p class="profile-role">{text:Profile Role}</p>
         {block:IfDisplaySocialLinks}
         <div class="social-links" aria-label="Social links">
@@ -792,10 +792,10 @@
     <div class="mobile-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
     <aside class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation" aria-hidden="true">      
       <div class="drawer-profile">
-        <img class="avatar" src="{PortraitURL-128}" alt="{Title}" loading="lazy">
-        <h2 class="profile-title">{Title}</h2>
+        {block:ShowAvatar}<img class="avatar" src="{PortraitURL-128}" alt="{Title}" loading="lazy">{/block:ShowAvatar}
+        {block:ShowTitle}<h2 class="profile-title">{Title}</h2>{/block:ShowTitle}
         <p class="profile-role">{text:Profile Role}</p>
-        {block:Description}<p class="profile-description">{Description}</p>{/block:Description}
+        {block:ShowDescription}{block:Description}<p class="profile-description">{Description}</p>{/block:Description}{/block:ShowDescription}
         {block:IfDisplaySocialLinks}<div class="social-links" aria-label="Social links">
           {block:IfFacebookURL}<a class="social-link" href="{text:Facebook URL}" aria-label="Facebook" target="_blank" rel="noopener noreferrer">f</a>{/block:IfFacebookURL}
           {block:IfInstagramURL}<a class="social-link" href="{text:Instagram URL}" aria-label="Instagram" target="_blank" rel="noopener noreferrer">◎</a>{/block:IfInstagramURL}
@@ -834,7 +834,7 @@
       </header>
       <header class="mobile-topbar">
         <button class="icon-button sidebar-toggle" data-sidebar-toggle type="button" aria-label="Open sidebar" aria-controls="blog-sidebar mobile-drawer" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h18v14H3zM9 5v14"/></svg></button>
-        <a class="mobile-blog-identity" href="/" aria-label="{Title} home">{block:ShowAvatar}<img class="mobile-blog-avatar" src="{PortraitURL-64}" alt="">{/block:ShowAvatar}<span class="mobile-blog-title">{Title}</span></a>
+        <a class="mobile-blog-identity" href="/" aria-label="{Title} home">{block:ShowAvatar}<img class="mobile-blog-avatar" src="{PortraitURL-64}" alt="">{/block:ShowAvatar}{block:ShowTitle}<span class="mobile-blog-title">{Title}</span>{/block:ShowTitle}</a>
         <div class="mobile-top-actions">
           {block:IfDisplaySearch}<button class="icon-button" type="button" aria-label="Focus search" data-focus-search><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>{/block:IfDisplaySearch}
           <button class="icon-button" type="button" data-theme-switch aria-label="Toggle light and dark appearance" role="switch" aria-checked="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button>
