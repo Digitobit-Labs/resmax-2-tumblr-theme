@@ -733,9 +733,9 @@
       </div>
       <nav class="side-nav" aria-label="Primary navigation">
         <a class="nav-link {block:IndexPage}is-current{/block:IndexPage}" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg>Home</a>        
-        <a class="nav-link" href="/archive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18"/></svg>Archive</a>
         {block:HasPages}{block:Pages}<a class="nav-link" href="{URL}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>{Label}</a>{/block:Pages}{/block:HasPages}
-        {block:AskEnabled}<a class="nav-link" href="/ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v12H8l-4 4z"/><path d="M8 9h8m-8 4h5"/></svg>{AskLabel}</a>{/block:AskEnabled}
+        <a class="nav-link" href="/archive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18"/></svg>Archive</a>               
+        {block:AskEnabled}<a class="nav-link" href="/ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v12H8l-4 4z"/><path d="M8 9h8m-8 4h5"/></svg>{AskLabel}</a>{/block:AskEnabled}                
       </nav>
       {block:IfShowSearch}<form class="search-form" action="/search" method="get" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input type="search" name="q" value="{SearchQuery}" placeholder="Search this blog…" aria-label="Search this blog"></form>{/block:IfShowSearch}
       <div class="sidebar-bottom">
@@ -769,9 +769,9 @@
         </div>
       </div>
       <nav class="side-nav" aria-label="Mobile primary navigation">
-        <a class="nav-link {block:IndexPage}is-current{/block:IndexPage}" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>        
-        <a class="nav-link" href="/archive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18"/></svg><span>Archive</span></a>
+        <a class="nav-link {block:IndexPage}is-current{/block:IndexPage}" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>                
         {block:HasPages}{block:Pages}<a class="nav-link" href="{URL}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><span>{Label}</span></a>{/block:Pages}{/block:HasPages}
+        <a class="nav-link" href="/archive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18"/></svg><span>Archive</span></a>        
         {block:AskEnabled}<a class="nav-link" href="/ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16v12H8l-4 4z"/><path d="M8 9h8m-8 4h5"/></svg><span>{AskLabel}</span></a>{/block:AskEnabled}
       </nav>
       {block:IfShowSearch}<form class="search-form drawer-search" action="/search" method="get" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input type="search" name="q" value="{SearchQuery}" placeholder="Search this blog…" aria-label="Search this blog"></form>{/block:IfShowSearch}
@@ -785,10 +785,9 @@
         <button class="icon-button sidebar-toggle" data-sidebar-toggle type="button" aria-label="Hide sidebar" aria-controls="blog-sidebar mobile-drawer" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h18v14H3zM9 5v14"/></svg></button>
         <a class="topbar-brand" href="/"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M5 8h32L25 20h13L12 43l8-18H8l12-10H5z"/></svg>Resmax 2.0</a>
         <nav class="top-nav" aria-label="Top navigation">
-          <a class="{block:IndexPage}is-current{/block:IndexPage}" href="/">Home</a>
-          <a href="/tagged/design">Tags</a>
-          <a href="/archive">Archive</a>
+          <a class="{block:IndexPage}is-current{/block:IndexPage}" href="/">Home</a>                    
           {block:HasPages}{block:Pages}<a href="{URL}">{Label}</a>{/block:Pages}{/block:HasPages}
+          <a href="/archive">Archive</a>          
           {block:AskEnabled}<a href="/ask">Contact</a>{/block:AskEnabled}
         </nav>
         <div class="top-actions">
