@@ -79,26 +79,16 @@
   <meta name="select:Background Overlay Opacity" title="10%" content="10%">
   <meta name="select:Background Overlay Opacity" title="30%" content="30%">
   <meta name="select:Background Overlay Opacity" title="45%" content="45%">
-  <meta name="select:Header Blur" title="18px" content="18px">
-  <meta name="select:Header Blur" title="0px" content="0px">
-  <meta name="select:Header Blur" title="8px" content="8px">
-  <meta name="select:Header Blur" title="12px" content="12px">
-  <meta name="select:Header Blur" title="24px" content="24px">
-  <meta name="select:Header Overlay Opacity" title="84%" content="84%">
-  <meta name="select:Header Overlay Opacity" title="65%" content="65%">
-  <meta name="select:Header Overlay Opacity" title="75%" content="75%">
-  <meta name="select:Header Overlay Opacity" title="90%" content="90%">
-  <meta name="select:Header Overlay Opacity" title="96%" content="96%">
-  <meta name="select:Sidebar Blur" title="18px" content="18px">
-  <meta name="select:Sidebar Blur" title="0px" content="0px">
-  <meta name="select:Sidebar Blur" title="8px" content="8px">
-  <meta name="select:Sidebar Blur" title="12px" content="12px">
-  <meta name="select:Sidebar Blur" title="24px" content="24px">
-  <meta name="select:Sidebar Overlay Opacity" title="84%" content="84%">
-  <meta name="select:Sidebar Overlay Opacity" title="65%" content="65%">
-  <meta name="select:Sidebar Overlay Opacity" title="75%" content="75%">
-  <meta name="select:Sidebar Overlay Opacity" title="90%" content="90%">
-  <meta name="select:Sidebar Overlay Opacity" title="96%" content="96%">
+  <meta name="select:Glass Blur" title="18px" content="18px">
+  <meta name="select:Glass Blur" title="0px" content="0px">
+  <meta name="select:Glass Blur" title="8px" content="8px">
+  <meta name="select:Glass Blur" title="12px" content="12px">
+  <meta name="select:Glass Blur" title="24px" content="24px">
+  <meta name="select:Glass Transparency" title="16%" content="16%">
+  <meta name="select:Glass Transparency" title="35%" content="35%">
+  <meta name="select:Glass Transparency" title="25%" content="25%">
+  <meta name="select:Glass Transparency" title="10%" content="10%">
+  <meta name="select:Glass Transparency" title="4%" content="4%">
   <meta name="if:Display Search" content="1">
   <meta name="if:Display Archive Link" content="1">
   <meta name="if:Display Social Links" content="1">
@@ -129,14 +119,11 @@
       --page-image-overlay-fallback: rgba(16,17,20,.2);
       --background-image-blur: {select:Background Image Blur};
       --background-overlay-opacity: {select:Background Overlay Opacity};
-      --header-blur: {select:Header Blur};
-      --header-overlay-opacity: {select:Header Overlay Opacity};
-      --sidebar-blur: {select:Sidebar Blur};
-      --sidebar-overlay-opacity: {select:Sidebar Overlay Opacity};
+      --glass-blur: {select:Glass Blur};
+      --glass-transparency: {select:Glass Transparency};
       --header-panel-bg: var(--header-bg);
       --sidebar-panel-bg: var(--surface);
-      --header-panel-blur: 18px;
-      --sidebar-panel-blur: 0px;
+      --glass-panel-bg: var(--surface);
       --size-site-title: {select:Site Title Size};
       --size-site-description: {select:Site Description Size};
       --size-headings: {select:Heading Size};
@@ -236,17 +223,16 @@
       filter: blur(var(--background-image-blur)); pointer-events: none;
     }
     body.has-background-image .site-shell { position: relative; z-index: 1; }
-    body.has-background-image { --header-panel-blur: var(--header-blur); --sidebar-panel-blur: var(--sidebar-blur); }
     @supports (background-color: color-mix(in srgb, #000 10%, transparent)) {
       body.has-background-image { --page-image-overlay: color-mix(in srgb, var(--glass-overlay-color) var(--background-overlay-opacity), transparent); }
       body.has-background-image::before { background-image: linear-gradient(var(--page-image-overlay), var(--page-image-overlay)), url('{image:Background Image}'); }
-      body.has-background-image { --header-panel-bg: color-mix(in srgb, var(--glass-overlay-color) var(--header-overlay-opacity), transparent); --sidebar-panel-bg: color-mix(in srgb, var(--glass-overlay-color) var(--sidebar-overlay-opacity), transparent); }
+      body.has-background-image { --glass-panel-bg: color-mix(in srgb, var(--glass-overlay-color) calc(100% - var(--glass-transparency)), transparent); --header-panel-bg: var(--glass-panel-bg); --sidebar-panel-bg: var(--glass-panel-bg); }
     }
     .sidebar {
       position: fixed; inset: 0 auto 0 0; z-index: 50; width: var(--sidebar-width);
       display: flex; flex-direction: column; padding: 30px 24px 24px;
       overflow-y: auto; background: var(--sidebar-panel-bg); border-right: 1px solid var(--line);
-      backdrop-filter: blur(var(--sidebar-panel-blur)); -webkit-backdrop-filter: blur(var(--sidebar-panel-blur));
+      backdrop-filter: blur(var(--glass-blur)); -webkit-backdrop-filter: blur(var(--glass-blur));
       transition: transform .24s ease;
     }
     body.sidebar-collapsed .sidebar { transform: translateX(-102%); }
@@ -287,7 +273,7 @@
     .theme-switch-thumb svg { width: 10px; height: 10px; }
     .system-mode { padding: 0; border: 0; background: none; color: var(--muted); font-size: 10px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
     .main-area { min-height: 100vh; margin-left: var(--sidebar-width); }
-    .topbar { position: sticky; top: 0; z-index: 30; height: 76px; display: flex; align-items: center; justify-content: space-between; padding: 0 34px; background: var(--header-panel-bg); border-bottom: 1px solid var(--line); backdrop-filter: blur(var(--header-panel-blur)); -webkit-backdrop-filter: blur(var(--header-panel-blur)); }
+    .topbar { position: sticky; top: 0; z-index: 30; height: 76px; display: flex; align-items: center; justify-content: space-between; padding: 0 34px; background: var(--header-panel-bg); border-bottom: 1px solid var(--line); backdrop-filter: blur(var(--glass-blur)); -webkit-backdrop-filter: blur(var(--glass-blur)); }
     .topbar-brand { display: none; align-items: center; gap: 9px; font-size: 16px; font-weight: 800; }
     .topbar-brand .brand-mark { width: 29px; height: 29px; flex-basis: 29px; }
     .top-nav { display: flex; align-items: center; gap: 31px; height: 100%; margin: 0 auto; }
@@ -307,7 +293,7 @@
      .post-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--grid-gap); align-items: start; }
     .post-grid.masonry-active { display: block; position: relative; width: 100%; }
     .post-grid.masonry-active > .post-card { position: absolute; top: 0; left: 0; margin: 0; }
-    .post-card { min-width: 0; grid-row-end: auto; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); break-inside: avoid; transition: border-color .2s ease, transform .2s ease, background-color .2s ease; }
+    .post-card { min-width: 0; grid-row-end: auto; overflow: hidden; background: var(--glass-panel-bg); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); break-inside: avoid; backdrop-filter: blur(var(--glass-blur)); -webkit-backdrop-filter: blur(var(--glass-blur)); transition: border-color .2s ease, transform .2s ease, background-color .2s ease; }
     .post-card:hover { border-color: var(--accent-soft-35); transform: translateY(-2px); }
     .legacy-post-content[hidden], .npf-rendered[hidden] { display:none !important; }
     .post-card.has-npf .npf-rendered { display:block; }
@@ -459,7 +445,7 @@
     .share-submenu { position:relative; }
     .share-submenu > .share-submenu-items { position:absolute; right:calc(100% + 4px); left:auto; bottom:0; display:none; width:max-content; min-width:145px; max-width:min(190px, calc(100vw - 24px)); padding:5px; border:1px solid var(--line); border-radius:9px; background:var(--surface-raised); box-shadow:var(--shadow); }
     .share-submenu:focus-within > .share-submenu-items, .share-submenu:hover > .share-submenu-items, .share-submenu.is-open > .share-submenu-items { display:block; }
-    .disqus-area { margin-top:24px; padding:20px; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); }
+    .disqus-area { margin-top:24px; padding:20px; border:1px solid var(--line); border-radius:var(--radius); background:var(--glass-panel-bg); backdrop-filter:blur(var(--glass-blur)); -webkit-backdrop-filter:blur(var(--glass-blur)); }
     .disqus-area:empty { display:none; }
     .post-tags { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 14px; }
     .post-tag { display: inline-flex; padding: 4px 7px; border-radius: 5px; background: var(--tag-bg); color: var(--tag-text); font-size: 10px; line-height: 1.2; }
@@ -629,7 +615,7 @@
     .site-footer { padding: 25px 34px 34px; border-top: 1px solid var(--line); color: var(--muted); text-align: center; font-size: 11px; }
     .site-footer a { color: var(--text); }
     .mobile-backdrop { position: fixed; inset: 0; z-index: 80; visibility: hidden; opacity: 0; background: rgba(0,0,0,.58); transition: opacity .22s ease, visibility .22s ease; }
-    .mobile-drawer { position: fixed; inset: 0 auto 0 0; z-index: 90; width: min(86vw, 340px); padding: 24px 22px; overflow-y: auto; background: var(--surface); border-right: 1px solid var(--line); transform: translateX(-102%); transition: transform .25s cubic-bezier(.2,.7,.2,1); box-shadow: 18px 0 45px rgba(0,0,0,.2); }
+    .mobile-drawer { position: fixed; inset: 0 auto 0 0; z-index: 90; width: min(86vw, 340px); padding: 24px 22px; overflow-y: auto; background: var(--sidebar-panel-bg); border-right: 1px solid var(--line); backdrop-filter: blur(var(--glass-blur)); -webkit-backdrop-filter: blur(var(--glass-blur)); transform: translateX(-102%); transition: transform .25s cubic-bezier(.2,.7,.2,1); box-shadow: 18px 0 45px rgba(0,0,0,.2); }
     .drawer-open .mobile-backdrop { visibility: visible; opacity: 1; }
     .drawer-open .mobile-drawer { transform: translateX(0); }    
     .drawer-close { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 9px; background: var(--control-bg); cursor: pointer; }
@@ -650,7 +636,7 @@
     .permalink-layout .post-actions { padding: 0 20px 18px; }
     .permalink-layout .post-tags { padding: 0 20px 20px; }
     .permalink-layout .post-media img { width: 100%; }
-    .notes-area { margin-top: 24px; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+    .notes-area { margin-top: 24px; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--glass-panel-bg); backdrop-filter: blur(var(--glass-blur)); -webkit-backdrop-filter: blur(var(--glass-blur)); }
     .notes-area ol.notes { margin: 0; padding: 0; list-style: none; }
     .notes-area li.note { padding: 9px 0; border-bottom: 1px solid var(--soft-line); color: var(--muted); font-size: 12px; }
     .notes-area li.note:last-child { border-bottom: 0; }
@@ -670,7 +656,7 @@
     }
     @media (max-width: 640px) {
       .topbar { display: none; }
-      .mobile-topbar { position: sticky; top: 0; z-index: 35; height: 60px; display: flex; align-items: center; justify-content: space-between; padding: 0 15px; background: var(--header-panel-bg); border-bottom: 1px solid var(--line); backdrop-filter: blur(var(--header-panel-blur)); -webkit-backdrop-filter: blur(var(--header-panel-blur)); }
+      .mobile-topbar { position: sticky; top: 0; z-index: 35; height: 60px; display: flex; align-items: center; justify-content: space-between; padding: 0 15px; background: var(--header-panel-bg); border-bottom: 1px solid var(--line); backdrop-filter: blur(var(--glass-blur)); -webkit-backdrop-filter: blur(var(--glass-blur)); }
       .mobile-blog-identity { min-width:0; max-width:calc(100% - 120px); display:flex; align-items:center; gap:9px; margin:0 auto; color:var(--text); font-size:15px; font-weight:750; }
        .mobile-blog-avatar { display:block; width:32px; height:32px; flex:0 0 32px; border-radius:50%; object-fit:cover; background:var(--surface-raised); }
        .mobile-blog-title { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
