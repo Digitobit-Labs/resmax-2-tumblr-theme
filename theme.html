@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <!--
   RESMAX 2.0 — Tumblr theme v1.7
-  Design: Neeraj Mourya
-  Development: Digitobit
-  New theme release. The original Resmax theme is intentionally untouched.
+  Design: Neeraj Mourya (https://neerajmourya.tumblr.com)
+  Development: Digitobit (https://digitobit.com)
+  A modern, responsive Tumblr theme for sharing stories, images, and ideas, with customizable typography, colors, background effects, and navigation.
 
   Installation: Tumblr > Settings > choose blog > Custom theme > Edit HTML.
   Replace the editor contents with this file, preview, test, then save.
@@ -38,23 +38,68 @@
   <meta name="color:Light Surface" content="#ffffff">
   <meta name="color:Dark Text" content="#f4f3f1">
   <meta name="color:Light Text" content="#202127">
-  <meta name="text:Profile Role" content="Developer · Designer · Builder">
+  <meta name="color:Dark Overlay Color" content="#101114">
+  <meta name="color:Light Overlay Color" content="#f4f3f0">
+  <meta name="image:Background Image" content="">
   <meta name="text:Facebook URL" content="">
   <meta name="text:Instagram URL" content="">
   <meta name="text:YouTube URL" content="">
   <meta name="text:LinkedIn URL" content="">
   <meta name="text:GitHub URL" content="">
   <meta name="text:Website URL" content="">
+  <meta name="text:Profile Role" content="Developer · Designer · Builder">
+  <meta name="text:Journal Heading" content="Latest Stories">
   <meta name="text:Disqus Shortname" content="">
-  <meta name="text:Footer Credit" content="Designed by Neeraj Mourya · Developed by Digitobit">
-  <meta name="if:Show Search" content="1">
-  <meta name="if:Show Social Links" content="1">
-  <meta name="if:Show Post Dates" content="1">
-  <meta name="if:Show Post Tags" content="1">
-  <meta name="if:Show Notes Count" content="1">
-  <meta name="if:Show Like Button" content="1">
-  <meta name="if:Show Reblog Button" content="1">
-  <meta name="if:Show Sidebar Credit" content="1">
+  <meta name="text:Google Analytics ID" content="">
+  <meta name="font:Site Title Font" content="Gibson">
+  <meta name="font:Site Description Font" content="Brutal Type">
+  <meta name="font:Heading Font" content="Gibson">
+  <meta name="font:Paragraph Font" content="Favorit">
+  <meta name="select:Site Title Size" title="20px" content="20px">
+  <meta name="select:Site Title Size" title="22px" content="22px">
+  <meta name="select:Site Title Size" title="24px" content="24px">
+  <meta name="select:Site Description Size" title="14px" content="14px">
+  <meta name="select:Site Description Size" title="12px" content="12px">
+  <meta name="select:Site Description Size" title="13px" content="13px">
+  <meta name="select:Site Description Size" title="15px" content="15px">
+  <meta name="select:Site Description Size" title="16px" content="16px">  
+  <meta name="select:Heading Size" title="24px" content="24px">
+  <meta name="select:Heading Size" title="20px" content="20px">  
+  <meta name="select:Heading Size" title="28px" content="28px">
+  <meta name="select:Heading Size" title="32px" content="32px">
+  <meta name="select:Paragraph Size" title="15px" content="15px">
+  <meta name="select:Paragraph Size" title="13px" content="13px">
+  <meta name="select:Paragraph Size" title="14px" content="14px">  
+  <meta name="select:Paragraph Size" title="16px" content="16px">
+  <meta name="select:Background Image Blur" title="10px" content="10px">
+  <meta name="select:Background Image Blur" title="6px" content="6px">
+  <meta name="select:Background Image Blur" title="0px" content="0px">  
+  <meta name="select:Background Image Blur" title="16px" content="16px">
+  <meta name="select:Background Image Blur" title="24px" content="24px">
+  <meta name="select:Background Overlay Opacity" title="20%" content="20%">
+  <meta name="select:Background Overlay Opacity" title="0%" content="0%">
+  <meta name="select:Background Overlay Opacity" title="10%" content="10%">
+  <meta name="select:Background Overlay Opacity" title="30%" content="30%">
+  <meta name="select:Background Overlay Opacity" title="45%" content="45%">
+  <meta name="select:Glass Blur" title="18px" content="18px">
+  <meta name="select:Glass Blur" title="0px" content="0px">
+  <meta name="select:Glass Blur" title="8px" content="8px">
+  <meta name="select:Glass Blur" title="12px" content="12px">
+  <meta name="select:Glass Blur" title="24px" content="24px">
+  <meta name="select:Glass Transparency" title="16%" content="16%">
+  <meta name="select:Glass Transparency" title="35%" content="35%">
+  <meta name="select:Glass Transparency" title="25%" content="25%">
+  <meta name="select:Glass Transparency" title="10%" content="10%">
+  <meta name="select:Glass Transparency" title="4%" content="4%">
+  <meta name="if:Display Search" content="1">
+  <meta name="if:Display Archive Link" content="1">
+  <meta name="if:Display Social Links" content="1">
+  <meta name="if:Display Post Dates" content="1">
+  <meta name="if:Display Post Tags" content="1">
+  <meta name="if:Display Notes Count" content="1">
+  <meta name="if:Display Like Button" content="1">
+  <meta name="if:Display Reblog Button" content="1">
+  <meta name="if:Display Sidebar Credit" content="1">
 
   <style>
     :root {
@@ -66,6 +111,25 @@
       --radius: 12px;
       --font-ui: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --font-display: 'DM Serif Display', Georgia, serif;
+      --font-site-title: {font:Site Title Font};
+      --font-site-description: {font:Site Description Font};
+      --font-headings: {font:Heading Font};
+      --font-paragraphs: {font:Paragraph Font};
+      --dark-overlay-color: {color:Dark Overlay Color};
+      --light-overlay-color: {color:Light Overlay Color};
+      --glass-overlay-color: var(--dark-overlay-color);
+      --page-image-overlay-fallback: rgba(16,17,20,.2);
+      --background-image-blur: {select:Background Image Blur};
+      --background-overlay-opacity: {select:Background Overlay Opacity};
+      --glass-blur: {select:Glass Blur};
+      --glass-transparency: {select:Glass Transparency};
+      --header-panel-bg: var(--header-bg);
+      --sidebar-panel-bg: var(--surface);
+      --glass-panel-bg: var(--surface);
+      --size-site-title: {select:Site Title Size};
+      --size-site-description: {select:Site Description Size};
+      --size-headings: {select:Heading Size};
+      --size-paragraphs: {select:Paragraph Size};
       --bg: {color:Dark Background};
       --surface: {color:Dark Surface};
       --surface-raised: #1d2026;
@@ -99,6 +163,8 @@
       --control-bg: rgba(20,22,28,.045);
       --tag-bg: color-mix(in srgb, var(--accent) 14%, transparent);
       --tag-text: var(--accent);
+      --glass-overlay-color: var(--light-overlay-color);
+      --page-image-overlay-fallback: rgba(244,243,240,.2);
     }
     @media (prefers-color-scheme: light) {
       html:not([data-theme="dark"]) {
@@ -114,6 +180,8 @@
         --control-bg: rgba(20,22,28,.045);
         --tag-bg: color-mix(in srgb, var(--accent) 14%, transparent);
         --tag-text: var(--accent);
+        --glass-overlay-color: var(--light-overlay-color);
+        --page-image-overlay-fallback: rgba(244,243,240,.2);
       }
     }
     @supports (color: color-mix(in srgb, #000 10%, transparent)) {
@@ -139,6 +207,8 @@
     a { color: inherit; text-decoration: none; }
     a:hover { color: var(--accent); }
     button, input { font: inherit; }
+    p, .post-body { font-family: var(--font-paragraphs); font-size: var(--size-paragraphs); }
+    h1, h2, h3, .page-title, .post-title, .npf-content .post-heading1, .npf-content .post-heading2 { font-family: var(--font-headings); font-size: var(--size-headings); }
     button { color: inherit; }
     img, video, iframe { max-width: 100%; }
     img { height: auto; }
@@ -146,10 +216,25 @@
     .skip-link { position: fixed; z-index: 1000; top: 12px; left: 12px; padding: 10px 14px; transform: translateY(-150%); background: var(--accent); color: #fff; border-radius: 8px; }
     .skip-link:focus { transform: translateY(0); }
     .site-shell { min-height: 100vh; }
+    body.has-background-image { position: relative; isolation: isolate; background: var(--bg); }
+    body.has-background-image::before {
+      position: fixed; z-index: 0; inset: -36px; content: '';
+      background-color: var(--bg);
+      background-image: linear-gradient(var(--page-image-overlay-fallback), var(--page-image-overlay-fallback)), url('{image:Background Image}');
+      background-position: center; background-size: cover; background-repeat: no-repeat;
+      filter: blur(var(--background-image-blur)); pointer-events: none;
+    }
+    body.has-background-image .site-shell { position: relative; z-index: 1; }
+    @supports (background-color: color-mix(in srgb, #000 10%, transparent)) {
+      body.has-background-image { --page-image-overlay: color-mix(in srgb, var(--glass-overlay-color) var(--background-overlay-opacity), transparent); }
+      body.has-background-image::before { background-image: linear-gradient(var(--page-image-overlay), var(--page-image-overlay)), url('{image:Background Image}'); }
+      body.has-background-image { --glass-panel-bg: color-mix(in srgb, var(--glass-overlay-color) calc(100% - var(--glass-transparency)), transparent); --header-panel-bg: var(--glass-panel-bg); --sidebar-panel-bg: var(--glass-panel-bg); }
+    }
     .sidebar {
       position: fixed; inset: 0 auto 0 0; z-index: 50; width: var(--sidebar-width);
       display: flex; flex-direction: column; padding: 30px 24px 24px;
-      overflow-y: auto; background: var(--surface); border-right: 1px solid var(--line);
+      overflow-y: auto; background: var(--sidebar-panel-bg); border-right: 1px solid var(--line);
+      backdrop-filter: blur(var(--glass-blur)); -webkit-backdrop-filter: blur(var(--glass-blur));
       transition: transform .24s ease;
     }
     body.sidebar-collapsed .sidebar { transform: translateX(-102%); }
@@ -160,9 +245,9 @@
     .brand-subtitle { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: 1.5px; }
     .profile { text-align: center; margin-top:50px; padding: 0 3px 24px; border-bottom: 1px solid var(--line); }
     .avatar { display: block; width: 96px; height: 96px; margin: 0 auto 13px; border: 1px solid var(--line); border-radius: 50%; object-fit: cover; background: var(--surface-raised); }
-    .profile-title { margin: 0; font-size: 20px; line-height: 1.25; font-weight: 800; letter-spacing: -.55px; }
+    .profile-title { margin: 0; font-family: var(--font-site-title); font-size: var(--size-site-title); line-height: 1.25; font-weight: 800; letter-spacing: -.55px; }
     .profile-role { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
-    .profile-description { max-width: 220px; margin: 14px auto 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .profile-description { max-width: 220px; margin: 14px auto 0; color: var(--muted); font-family: var(--font-site-description); font-size: var(--size-site-description); line-height: 1.55; }
     .social-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 17px; }
     .social-link, .icon-button { width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--soft-line); border-radius: 9px; background: var(--control-bg); color: var(--muted); transition: .18s ease; }
     .social-link:hover, .icon-button:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
@@ -190,7 +275,7 @@
     .theme-switch-thumb svg { width: 10px; height: 10px; }
     .system-mode { padding: 0; border: 0; background: none; color: var(--muted); font-size: 10px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
     .main-area { min-height: 100vh; margin-left: var(--sidebar-width); }
-    .topbar { position: sticky; top: 0; z-index: 30; height: 76px; display: flex; align-items: center; justify-content: space-between; padding: 0 34px; background: var(--header-bg); border-bottom: 1px solid var(--line); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+    .topbar { position: sticky; top: 0; z-index: 30; height: 76px; display: flex; align-items: center; justify-content: space-between; padding: 0 34px; background: var(--header-panel-bg); border-bottom: 1px solid var(--line); backdrop-filter: blur(var(--glass-blur)); -webkit-backdrop-filter: blur(var(--glass-blur)); }
     .topbar-brand { display: none; align-items: center; gap: 9px; font-size: 16px; font-weight: 800; }
     .topbar-brand .brand-mark { width: 29px; height: 29px; flex-basis: 29px; }
     .top-nav { display: flex; align-items: center; gap: 31px; height: 100%; margin: 0 auto; }
@@ -203,13 +288,14 @@
     .sidebar-toggle { display: inline-flex; flex: 0 0 36px; }
     .content-wrap { width: min(100%, 1500px); margin: 0 auto; padding: 30px 34px 70px; }
     .page-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 23px; }
+    .tag-page .journal-heading { display:none; }
     .eyebrow { margin: 0 0 5px; color: var(--accent); font-size: 10px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; }
-    .page-title { margin: 0; font-family: var(--font-display); font-size: clamp(25px, 3vw, 34px); font-weight: 400; letter-spacing: -.45px; }
+    .page-title { margin: 0; font-family: var(--font-headings); font-size: var(--size-headings); font-weight: 400; letter-spacing: -.45px; }
     .page-description { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
      .post-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--grid-gap); align-items: start; }
     .post-grid.masonry-active { display: block; position: relative; width: 100%; }
     .post-grid.masonry-active > .post-card { position: absolute; top: 0; left: 0; margin: 0; }
-    .post-card { min-width: 0; grid-row-end: auto; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); break-inside: avoid; transition: border-color .2s ease, transform .2s ease, background-color .2s ease; }
+    .post-card { min-width: 0; grid-row-end: auto; overflow: hidden; background: var(--glass-panel-bg); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); break-inside: avoid; backdrop-filter: blur(var(--glass-blur)); -webkit-backdrop-filter: blur(var(--glass-blur)); transition: border-color .2s ease, transform .2s ease, background-color .2s ease; }
     .post-card:hover { border-color: var(--accent-soft-35); transform: translateY(-2px); }
     .legacy-post-content[hidden], .npf-rendered[hidden] { display:none !important; }
     .post-card.has-npf .npf-rendered { display:block; }
@@ -361,7 +447,7 @@
     .share-submenu { position:relative; }
     .share-submenu > .share-submenu-items { position:absolute; right:calc(100% + 4px); left:auto; bottom:0; display:none; width:max-content; min-width:145px; max-width:min(190px, calc(100vw - 24px)); padding:5px; border:1px solid var(--line); border-radius:9px; background:var(--surface-raised); box-shadow:var(--shadow); }
     .share-submenu:focus-within > .share-submenu-items, .share-submenu:hover > .share-submenu-items, .share-submenu.is-open > .share-submenu-items { display:block; }
-    .disqus-area { margin-top:24px; padding:20px; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); }
+    .disqus-area { margin-top:24px; padding:20px; border:1px solid var(--line); border-radius:var(--radius); background:var(--glass-panel-bg); backdrop-filter:blur(var(--glass-blur)); -webkit-backdrop-filter:blur(var(--glass-blur)); }
     .disqus-area:empty { display:none; }
     .post-tags { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 14px; }
     .post-tag { display: inline-flex; padding: 4px 7px; border-radius: 5px; background: var(--tag-bg); color: var(--tag-text); font-size: 10px; line-height: 1.2; }
@@ -531,7 +617,7 @@
     .site-footer { padding: 25px 34px 34px; border-top: 1px solid var(--line); color: var(--muted); text-align: center; font-size: 11px; }
     .site-footer a { color: var(--text); }
     .mobile-backdrop { position: fixed; inset: 0; z-index: 80; visibility: hidden; opacity: 0; background: rgba(0,0,0,.58); transition: opacity .22s ease, visibility .22s ease; }
-    .mobile-drawer { position: fixed; inset: 0 auto 0 0; z-index: 90; width: min(86vw, 340px); padding: 24px 22px; overflow-y: auto; background: var(--surface); border-right: 1px solid var(--line); transform: translateX(-102%); transition: transform .25s cubic-bezier(.2,.7,.2,1); box-shadow: 18px 0 45px rgba(0,0,0,.2); }
+    .mobile-drawer { position: fixed; inset: 0 auto 0 0; z-index: 90; width: min(86vw, 340px); padding: 24px 22px; overflow-y: auto; background: var(--sidebar-panel-bg); border-right: 1px solid var(--line); backdrop-filter: blur(var(--glass-blur)); -webkit-backdrop-filter: blur(var(--glass-blur)); transform: translateX(-102%); transition: transform .25s cubic-bezier(.2,.7,.2,1); box-shadow: 18px 0 45px rgba(0,0,0,.2); }
     .drawer-open .mobile-backdrop { visibility: visible; opacity: 1; }
     .drawer-open .mobile-drawer { transform: translateX(0); }    
     .drawer-close { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 9px; background: var(--control-bg); cursor: pointer; }
@@ -552,7 +638,7 @@
     .permalink-layout .post-actions { padding: 0 20px 18px; }
     .permalink-layout .post-tags { padding: 0 20px 20px; }
     .permalink-layout .post-media img { width: 100%; }
-    .notes-area { margin-top: 24px; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+    .notes-area { margin-top: 24px; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--glass-panel-bg); backdrop-filter: blur(var(--glass-blur)); -webkit-backdrop-filter: blur(var(--glass-blur)); }
     .notes-area ol.notes { margin: 0; padding: 0; list-style: none; }
     .notes-area li.note { padding: 9px 0; border-bottom: 1px solid var(--soft-line); color: var(--muted); font-size: 12px; }
     .notes-area li.note:last-child { border-bottom: 0; }
@@ -572,7 +658,7 @@
     }
     @media (max-width: 640px) {
       .topbar { display: none; }
-      .mobile-topbar { position: sticky; top: 0; z-index: 35; height: 60px; display: flex; align-items: center; justify-content: space-between; padding: 0 15px; background: var(--header-bg); border-bottom: 1px solid var(--line); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+      .mobile-topbar { position: sticky; top: 0; z-index: 35; height: 60px; display: flex; align-items: center; justify-content: space-between; padding: 0 15px; background: var(--header-panel-bg); border-bottom: 1px solid var(--line); backdrop-filter: blur(var(--glass-blur)); -webkit-backdrop-filter: blur(var(--glass-blur)); }
       .mobile-blog-identity { min-width:0; max-width:calc(100% - 120px); display:flex; align-items:center; gap:9px; margin:0 auto; color:var(--text); font-size:15px; font-weight:750; }
        .mobile-blog-avatar { display:block; width:32px; height:32px; flex:0 0 32px; border-radius:50%; object-fit:cover; background:var(--surface-raised); }
        .mobile-blog-title { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
@@ -704,19 +790,29 @@
     article.post-link .link-author { padding-bottom: 14px; }
     article.post-link .post-body { padding: 13px 15px 12px !important; }
 
+    /* Customizer typography controls apply consistently across the theme. */
+    .profile-title, .mobile-blog-title { font-family: var(--font-site-title); font-size: var(--size-site-title); }
+    .profile-description { font-family: var(--font-site-description); font-size: var(--size-site-description); }
+    h1, h2, h3, .page-title, .post-title, .npf-content h1, .npf-content h2, .npf-content h3,
+    .npf-content .post-heading1, .npf-content .post-heading2 { font-family: var(--font-headings); font-size: var(--size-headings); }
+    p, .post-body, .npf-content p { font-family: var(--font-paragraphs); font-size: var(--size-paragraphs); }
+    .top-search { position:absolute; z-index:2; top:calc(100% + 8px); right:34px; width:min(360px, calc(100vw - 40px)); margin:0; padding:8px; border:1px solid var(--line); border-radius:10px; background:var(--surface); box-shadow:var(--shadow); }
+    .top-search[hidden] { display:none !important; }
+    .top-search input { background:var(--control-bg); }
+
   </style>
 </head>
-<body class="{block:PermalinkPage}permalink-page{/block:PermalinkPage}" data-disqus-shortname="{text:Disqus Shortname}">
+<body class="{block:PermalinkPage}permalink-page{/block:PermalinkPage}{block:TagPage} tag-page{/block:TagPage}{block:IfBackgroundImageImage} has-background-image{/block:IfBackgroundImageImage}" data-disqus-shortname="{text:Disqus Shortname}" data-ga-measurement-id="{text:Google Analytics ID}">
   <a class="skip-link" href="#main-content">Skip to content</a>
   <div class="site-shell">
     <!-- Desktop sidebar -->
     <aside class="sidebar" id="blog-sidebar" aria-label="Blog sidebar">
       <div class="profile">
         {block:ShowAvatar}<img class="avatar" src="{PortraitURL-128}" alt="{Title}" loading="lazy">{/block:ShowAvatar}
-        <h1 class="profile-title">{Title}</h1>
-        {block:Description}<p class="profile-description">{Description}</p>{/block:Description}
+        {block:ShowTitle}<h1 class="profile-title">{Title}</h1>{/block:ShowTitle}
+        {block:ShowDescription}{block:Description}<p class="profile-description">{Description}</p>{/block:Description}{/block:ShowDescription}
         <p class="profile-role">{text:Profile Role}</p>
-        {block:IfShowSocialLinks}
+        {block:IfDisplaySocialLinks}
         <div class="social-links" aria-label="Social links">
           {block:IfFacebookURL}<a class="social-link" href="{text:Facebook URL}" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V8c0-.9.3-1.5 1.6-1.5h1.7V3.7c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.1H7.6V13h2.7v8z"/></svg></a>{/block:IfFacebookURL}
           {block:IfInstagramURL}<a class="social-link" href="{text:Instagram URL}" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>{/block:IfInstagramURL}
@@ -725,18 +821,18 @@
           {block:IfWebsiteURL}<a class="social-link" href="{text:Website URL}" aria-label="Website" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></a>{/block:IfWebsiteURL}
           {block:IfLinkedInURL}<a class="social-link" href="{text:LinkedIn URL}" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5.2 3.5a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4zM3.3 9.4h3.8v11.3H3.3zM9.4 9.4H13v1.5h.1a4 4 0 0 1 3.6-2c3.9 0 4.6 2.5 4.6 5.7v6.1h-3.8v-5.4c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9v5.5H9.4z"/></svg></a>{/block:IfLinkedInURL}
         </div>
-        {/block:IfShowSocialLinks}
+        {/block:IfDisplaySocialLinks}
       </div>
       <nav class="side-nav" aria-label="Primary navigation">
         <a class="nav-link {block:IndexPage}is-current{/block:IndexPage}" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg>Home</a>        
         {block:HasPages}{block:Pages}<a class="nav-link" href="{URL}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>{Label}</a>{/block:Pages}{/block:HasPages}
-        <a class="nav-link" href="/archive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18"/></svg>Archive</a>               
+        {block:IfDisplayArchiveLink}<a class="nav-link" href="/archive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18"/></svg>Archive</a>{/block:IfDisplayArchiveLink}
         {block:AskEnabled}<a class="nav-link" href="/ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v12H8l-4 4z"/><path d="M8 9h8m-8 4h5"/></svg>{AskLabel}</a>{/block:AskEnabled}                
       </nav>
-      {block:IfShowSearch}<form class="search-form" action="/search" method="get" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input type="search" name="q" value="{SearchQuery}" placeholder="Search this blog…" aria-label="Search this blog"></form>{/block:IfShowSearch}
+      {block:IfDisplaySearch}<form class="search-form" action="/search" method="get" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input type="search" name="q" value="{SearchQuery}" placeholder="Search this blog…" aria-label="Search this blog"></form>{/block:IfDisplaySearch}
       <div class="sidebar-bottom">
         <div class="accent-rule"></div>
-        {block:IfShowSidebarCredit}<p class="sidebar-note">A modern, responsive Tumblr theme by Neeraj Mourya.</p><a class="sidebar-credit" href="https://digitobit.com" target="_blank" rel="noopener noreferrer">Digitobit.com ↗</a>{/block:IfShowSidebarCredit}
+        {block:IfDisplaySidebarCredit}<p class="sidebar-note">A modern, responsive Tumblr theme by Neeraj Mourya.</p><a class="sidebar-credit" href="https://digitobit.com" target="_blank" rel="noopener noreferrer">Digitobit.com ↗</a>{/block:IfDisplaySidebarCredit}
         <div class="theme-control">
           <span class="theme-control-label" id="theme-mode-label">Appearance</span>
           <div class="theme-control-actions">
@@ -751,26 +847,26 @@
     <div class="mobile-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
     <aside class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation" aria-hidden="true">      
       <div class="drawer-profile">
-        <img class="avatar" src="{PortraitURL-128}" alt="{Title}" loading="lazy">
-        <h2 class="profile-title">{Title}</h2>
+        {block:ShowAvatar}<img class="avatar" src="{PortraitURL-128}" alt="{Title}" loading="lazy">{/block:ShowAvatar}
+        {block:ShowTitle}<h2 class="profile-title">{Title}</h2>{/block:ShowTitle}
         <p class="profile-role">{text:Profile Role}</p>
-        {block:Description}<p class="profile-description">{Description}</p>{/block:Description}
-        <div class="social-links" aria-label="Social links">
+        {block:ShowDescription}{block:Description}<p class="profile-description">{Description}</p>{/block:Description}{/block:ShowDescription}
+        {block:IfDisplaySocialLinks}<div class="social-links" aria-label="Social links">
           {block:IfFacebookURL}<a class="social-link" href="{text:Facebook URL}" aria-label="Facebook" target="_blank" rel="noopener noreferrer">f</a>{/block:IfFacebookURL}
           {block:IfInstagramURL}<a class="social-link" href="{text:Instagram URL}" aria-label="Instagram" target="_blank" rel="noopener noreferrer">◎</a>{/block:IfInstagramURL}
           {block:IfGitHubURL}<a class="social-link" href="{text:GitHub URL}" aria-label="GitHub" target="_blank" rel="noopener noreferrer">⌘</a>{/block:IfGitHubURL}
           {block:IfYouTubeURL}<a class="social-link" href="{text:YouTube URL}" aria-label="YouTube" target="_blank" rel="noopener noreferrer">▶</a>{/block:IfYouTubeURL}
           {block:IfLinkedInURL}<a class="social-link" href="{text:LinkedIn URL}" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">in</a>{/block:IfLinkedInURL}
-        </div>
+        </div>{/block:IfDisplaySocialLinks}
       </div>
       <nav class="side-nav" aria-label="Mobile primary navigation">
         <a class="nav-link {block:IndexPage}is-current{/block:IndexPage}" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>                
         {block:HasPages}{block:Pages}<a class="nav-link" href="{URL}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><span>{Label}</span></a>{/block:Pages}{/block:HasPages}
-        <a class="nav-link" href="/archive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18"/></svg><span>Archive</span></a>        
+        {block:IfDisplayArchiveLink}<a class="nav-link" href="/archive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18"/></svg><span>Archive</span></a>{/block:IfDisplayArchiveLink}
         {block:AskEnabled}<a class="nav-link" href="/ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16v12H8l-4 4z"/><path d="M8 9h8m-8 4h5"/></svg><span>{AskLabel}</span></a>{/block:AskEnabled}
       </nav>
-      {block:IfShowSearch}<form class="search-form drawer-search" action="/search" method="get" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input type="search" name="q" value="{SearchQuery}" placeholder="Search this blog…" aria-label="Search this blog"></form>{/block:IfShowSearch}
-      <div class="drawer-credit">{block:IfShowSidebarCredit}<div class="accent-rule"></div><p class="sidebar-note">A modern, responsive Tumblr theme by Neeraj Mourya.</p><a class="sidebar-credit" href="https://digitobit.com" target="_blank" rel="noopener noreferrer">Digitobit.com ↗</a>{/block:IfShowSidebarCredit}
+      {block:IfDisplaySearch}<form class="search-form drawer-search" action="/search" method="get" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input type="search" name="q" value="{SearchQuery}" placeholder="Search this blog…" aria-label="Search this blog"></form>{/block:IfDisplaySearch}
+      <div class="drawer-credit">{block:IfDisplaySidebarCredit}<div class="accent-rule"></div><p class="sidebar-note">A modern, responsive Tumblr theme by Neeraj Mourya.</p><a class="sidebar-credit" href="https://digitobit.com" target="_blank" rel="noopener noreferrer">Digitobit.com ↗</a>{/block:IfDisplaySidebarCredit}
         <div class="theme-control"><span class="theme-control-label">Appearance</span><div class="theme-control-actions"><button class="theme-switch" data-theme-switch type="button" role="switch" aria-checked="false" aria-label="Toggle light and dark appearance"><span class="theme-switch-thumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 15.5A8 8 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z"/></svg></span></button><button class="system-mode" data-system-mode type="button">System</button></div></div>
       </div>
     </aside>
@@ -782,19 +878,20 @@
         <nav class="top-nav" aria-label="Top navigation">
           <a class="{block:IndexPage}is-current{/block:IndexPage}" href="/">Home</a>                    
           {block:HasPages}{block:Pages}<a href="{URL}">{Label}</a>{/block:Pages}{/block:HasPages}
-          <a href="/archive">Archive</a>          
+          {block:IfDisplayArchiveLink}<a href="/archive">Archive</a>{/block:IfDisplayArchiveLink}
           {block:AskEnabled}<a href="/ask">Contact</a>{/block:AskEnabled}
         </nav>
         <div class="top-actions">
-          <button class="icon-button" type="button" aria-label="Focus search" data-focus-search><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>
+          {block:IfDisplaySearch}<button class="icon-button" type="button" aria-label="Open search" aria-expanded="false" aria-controls="desktop-search" data-focus-search><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>{/block:IfDisplaySearch}
           <button class="icon-button" type="button" data-theme-switch aria-label="Toggle light and dark appearance" role="switch" aria-checked="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button>
         </div>
+        {block:IfDisplaySearch}<form class="search-form top-search" id="desktop-search" action="/search" method="get" role="search" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input type="search" name="q" value="{SearchQuery}" placeholder="Search this blog…" aria-label="Search this blog"></form>{/block:IfDisplaySearch}
       </header>
       <header class="mobile-topbar">
         <button class="icon-button sidebar-toggle" data-sidebar-toggle type="button" aria-label="Open sidebar" aria-controls="blog-sidebar mobile-drawer" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h18v14H3zM9 5v14"/></svg></button>
-        <a class="mobile-blog-identity" href="/" aria-label="{Title} home">{block:ShowAvatar}<img class="mobile-blog-avatar" src="{PortraitURL-64}" alt="">{/block:ShowAvatar}<span class="mobile-blog-title">{Title}</span></a>
+        <a class="mobile-blog-identity" href="/" aria-label="{Title} home">{block:ShowAvatar}<img class="mobile-blog-avatar" src="{PortraitURL-64}" alt="">{/block:ShowAvatar}{block:ShowTitle}<span class="mobile-blog-title">{Title}</span>{/block:ShowTitle}</a>
         <div class="mobile-top-actions">
-          <button class="icon-button" type="button" aria-label="Focus search" data-focus-search><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>
+          {block:IfDisplaySearch}<button class="icon-button" type="button" aria-label="Focus search" data-focus-search><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>{/block:IfDisplaySearch}
           <button class="icon-button" type="button" data-theme-switch aria-label="Toggle light and dark appearance" role="switch" aria-checked="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button>
         </div>
       </header>
@@ -802,7 +899,7 @@
       <div class="content-wrap">
         {block:SearchPage}<div class="page-heading"><div><p class="eyebrow">Search results</p><h1 class="page-title">{SearchQuery}</h1></div></div>{/block:SearchPage}
         {block:TagPage}<div class="page-heading"><div><p class="eyebrow">Browsing tag</p><h1 class="page-title">#{Tag}</h1></div></div>{/block:TagPage}
-        {block:IndexPage}<div class="page-heading"><div><p class="eyebrow">The journal</p><h1 class="page-title">Latest stories</h1><p class="page-description">Ideas, images and notes from this blog.</p></div></div>{/block:IndexPage}
+        {block:IndexPage}<div class="page-heading journal-heading"><div><p class="eyebrow">The journal</p><h1 class="page-title">{text:Journal Heading}</h1></div></div>{/block:IndexPage}
 
         {block:PermalinkPage}<div class="permalink-layout">{/block:PermalinkPage}
         <section class="post-grid" id="post-grid" aria-label="Blog posts">
@@ -925,11 +1022,11 @@
 
             {block:Date}
             <div class="post-actions">
-               {block:IfShowLikeButton}<span class="post-action native-tumblr-action like-control" title="Like this post" aria-label="Like this post">{LikeButton size="20" color="white"}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/></svg></span>{/block:IfShowLikeButton}
-               {block:IfShowReblogButton}<a class="post-action native-tumblr-action reblog-control" href="{ReblogURL}" target="_blank" rel="noopener noreferrer" title="Reblog this post" aria-label="Reblog this post"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 3 4 4-4 4"/><path d="M3 11V9a2 2 0 0 1 2-2h16"/><path d="m7 21-4-4 4-4"/><path d="M21 13v2a2 2 0 0 1-2 2H3"/></svg></a>{/block:IfShowReblogButton}
+               {block:IfDisplayLikeButton}<span class="post-action native-tumblr-action like-control" title="Like this post" aria-label="Like this post">{LikeButton size="20" color="white"}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/></svg></span>{/block:IfDisplayLikeButton}
+               {block:IfDisplayReblogButton}<a class="post-action native-tumblr-action reblog-control" href="{ReblogURL}" target="_blank" rel="noopener noreferrer" title="Reblog this post" aria-label="Reblog this post"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 3 4 4-4 4"/><path d="M3 11V9a2 2 0 0 1 2-2h16"/><path d="m7 21-4-4 4-4"/><path d="M21 13v2a2 2 0 0 1-2 2H3"/></svg></a>{/block:IfDisplayReblogButton}
               <a class="post-action" data-comment-link href="{Permalink}#disqus_thread" title="View comments" aria-label="View comments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg></a>
-              {block:IfShowPostDates}<a class="post-action post-date-meta" href="{Permalink}" title="Published {Month} {DayOfMonth}, {Year}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><time datetime="{Year}-{MonthNumberWithZero}-{DayOfMonthWithZero}">{ShortMonth} {DayOfMonth}, {Year}</time></a>{/block:IfShowPostDates}
-              {block:IfShowNotesCount}<a class="post-action notes" href="{Permalink}#notes" aria-label="{NoteCountWithLabel}">{NoteCountWithLabel}</a>{/block:IfShowNotesCount}
+              {block:IfDisplayPostDates}<a class="post-action post-date-meta" href="{Permalink}" title="Published {Month} {DayOfMonth}, {Year}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><time datetime="{Year}-{MonthNumberWithZero}-{DayOfMonthWithZero}">{ShortMonth} {DayOfMonth}, {Year}</time></a>{/block:IfDisplayPostDates}
+              {block:IfDisplayNotesCount}<a class="post-action notes" href="{Permalink}#notes" aria-label="{NoteCountWithLabel}">{NoteCountWithLabel}</a>{/block:IfDisplayNotesCount}
               <a class="post-action bookmark" href="{Permalink}" aria-label="Open permalink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4.8A1.8 1.8 0 0 1 7.8 3h8.4A1.8 1.8 0 0 1 18 4.8V21l-6-4-6 4z"/></svg></a>
                <div class="post-share">
                  <button class="share-trigger" type="button" aria-label="Share this post" aria-haspopup="true" aria-expanded="false" title="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button>
@@ -945,7 +1042,7 @@
                </div>
             </div>
             {/block:Date}
-            {block:IfShowPostTags}{block:HasTags}<div class="post-tags" aria-label="Post tags">{block:Tags}<a class="post-tag" href="{TagURL}">#{Tag}</a>{/block:Tags}</div>{/block:HasTags}{/block:IfShowPostTags}
+            {block:IfDisplayPostTags}{block:HasTags}<div class="post-tags" aria-label="Post tags">{block:Tags}<a class="post-tag" href="{TagURL}">#{Tag}</a>{/block:Tags}</div>{/block:HasTags}{/block:IfDisplayPostTags}
           </article>
           {/block:Posts}
         </section>
@@ -954,7 +1051,7 @@
         {block:PermalinkPage}<section class="disqus-area" aria-label="Comments"><h2 class="post-title">Comments</h2><div id="disqus_thread" data-post-id="{PostID}"></div><noscript>Please enable JavaScript to view comments powered by Disqus.</noscript></section>{/block:PermalinkPage}
         <nav class="pagination" aria-label="Pagination">{block:PreviousPage}<a href="{PreviousPage}">← Newer posts</a>{/block:PreviousPage}{block:NextPage}<a href="{NextPage}">Older posts →</a>{/block:NextPage}</nav>
       </div>
-      <footer class="site-footer">{text:Footer Credit} · <a href="https://digitobit.com" target="_blank" rel="noopener noreferrer">Digitobit</a> · <a href="{RSS}">RSS</a></footer>
+      <footer class="site-footer">Designed by <a href="https://neerajmourya.tumblr.com">Neeraj Mourya</a> · Developed by <a href="https://digitobit.com" target="_blank" rel="noopener noreferrer">Digitobit</a> · <a href="{RSS}">RSS</a></footer>
     </main>
   </div>
 
@@ -1049,14 +1146,33 @@
     });
     if (drawer) drawer.querySelectorAll('a[href]').forEach(function (link) { link.addEventListener('click', closeDrawer); });
 
-    /* Search affordance: focus the desktop sidebar search or mobile drawer search. */
+    /* Desktop search opens its own visible form; compact layouts use the drawer search. */
     document.querySelectorAll('[data-focus-search]').forEach(function (button) {
       button.addEventListener('click', function () {
-        if (window.matchMedia('(max-width: 640px)').matches) openDrawer();
-        window.setTimeout(function () {
-          var input = document.querySelector('.drawer-search input') || document.querySelector('.search-form input');
-          if (input) input.focus();
-        }, 80);
+        if (window.matchMedia('(max-width: 640px)').matches) {
+          openDrawer();
+          window.setTimeout(function () {
+            var drawerInput = document.querySelector('.drawer-search input');
+            if (drawerInput) drawerInput.focus();
+          }, 80);
+          return;
+        }
+        var search = document.getElementById('desktop-search');
+        if (!search) return;
+        var opening = search.hidden;
+        search.hidden = !opening;
+        button.setAttribute('aria-expanded', String(opening));
+        if (opening) search.querySelector('input').focus();
+      });
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape') return;
+      var search = document.getElementById('desktop-search');
+      if (!search || search.hidden) return;
+      search.hidden = true;
+      document.querySelectorAll('.topbar [data-focus-search]').forEach(function (button) {
+        button.setAttribute('aria-expanded', 'false');
+        button.focus();
       });
     });
 
@@ -1313,6 +1429,21 @@
       }
     }
   }());
+  </script>
+  <script>
+    (function () {
+      var measurementId = document.body.getAttribute('data-ga-measurement-id') || '';
+      if (!/^G-[A-Z0-9]{10}$/i.test(measurementId)) return;
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      window.gtag = gtag;
+      gtag('js', new Date());
+      gtag('config', measurementId);
+      var script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(measurementId);
+      document.head.appendChild(script);
+    }());
   </script>
 </body>
 </html>
