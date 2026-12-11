@@ -38,16 +38,16 @@
   <meta name="color:Light Surface" content="#ffffff">
   <meta name="color:Dark Text" content="#f4f3f1">
   <meta name="color:Light Text" content="#202127">
-  <meta name="text:Profile Role" content="Developer · Designer · Builder">
   <meta name="text:Facebook URL" content="">
   <meta name="text:Instagram URL" content="">
   <meta name="text:YouTube URL" content="">
   <meta name="text:LinkedIn URL" content="">
   <meta name="text:GitHub URL" content="">
   <meta name="text:Website URL" content="">
+  <meta name="text:Profile Role" content="Developer · Designer · Builder">
+  <meta name="text:Journal Heading" content="Latest Stories">
   <meta name="text:Disqus Shortname" content="">
   <meta name="text:Google Analytics ID" content="">
-  <meta name="text:Journal Heading" content="Latest Stories">
   <meta name="font:Site Title Font" content="DM Serif Display">
   <meta name="font:Site Description Font" content="DM Sans">
   <meta name="font:Heading Font" content="DM Serif Display">
@@ -66,15 +66,16 @@
   <meta name="select:Paragraph Size" title="14px" content="14px">
   <meta name="select:Paragraph Size" title="15px" content="15px">
   <meta name="select:Paragraph Size" title="16px" content="16px">
-  <meta name="if:Show Search" content="1">
-  <meta name="if:Show Archive Link" content="1">
-  <meta name="if:Show Social Links" content="1">
-  <meta name="if:Show Post Dates" content="1">
-  <meta name="if:Show Post Tags" content="1">
-  <meta name="if:Show Notes Count" content="1">
-  <meta name="if:Show Like Button" content="1">
-  <meta name="if:Show Reblog Button" content="1">
-  <meta name="if:Show Sidebar Credit" content="1">
+  <!-- Tumblr's Customizer switches are inverted for this blog; false defaults and IfNot guards keep the displayed controls aligned with rendered features. -->
+  <meta name="if:Show Search" content="0">
+  <meta name="if:Show Archive Link" content="0">
+  <meta name="if:Show Social Links" content="0">
+  <meta name="if:Show Post Dates" content="0">
+  <meta name="if:Show Post Tags" content="0">
+  <meta name="if:Show Notes Count" content="0">
+  <meta name="if:Show Like Button" content="0">
+  <meta name="if:Show Reblog Button" content="0">
+  <meta name="if:Show Sidebar Credit" content="0">
 
   <style>
     :root {
@@ -757,7 +758,7 @@
         <h1 class="profile-title">{Title}</h1>
         {block:Description}<p class="profile-description">{Description}</p>{/block:Description}
         <p class="profile-role">{text:Profile Role}</p>
-        {block:IfShowSocialLinks}
+        {block:IfNotShowSocialLinks}
         <div class="social-links" aria-label="Social links">
           {block:IfFacebookURL}<a class="social-link" href="{text:Facebook URL}" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V8c0-.9.3-1.5 1.6-1.5h1.7V3.7c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.1H7.6V13h2.7v8z"/></svg></a>{/block:IfFacebookURL}
           {block:IfInstagramURL}<a class="social-link" href="{text:Instagram URL}" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>{/block:IfInstagramURL}
@@ -766,18 +767,18 @@
           {block:IfWebsiteURL}<a class="social-link" href="{text:Website URL}" aria-label="Website" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></a>{/block:IfWebsiteURL}
           {block:IfLinkedInURL}<a class="social-link" href="{text:LinkedIn URL}" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5.2 3.5a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4zM3.3 9.4h3.8v11.3H3.3zM9.4 9.4H13v1.5h.1a4 4 0 0 1 3.6-2c3.9 0 4.6 2.5 4.6 5.7v6.1h-3.8v-5.4c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9v5.5H9.4z"/></svg></a>{/block:IfLinkedInURL}
         </div>
-        {/block:IfShowSocialLinks}
+        {/block:IfNotShowSocialLinks}
       </div>
       <nav class="side-nav" aria-label="Primary navigation">
         <a class="nav-link {block:IndexPage}is-current{/block:IndexPage}" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg>Home</a>        
         {block:HasPages}{block:Pages}<a class="nav-link" href="{URL}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>{Label}</a>{/block:Pages}{/block:HasPages}
-        {block:IfShowArchiveLink}<a class="nav-link" href="/archive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18"/></svg>Archive</a>{/block:IfShowArchiveLink}
+        {block:IfNotShowArchiveLink}<a class="nav-link" href="/archive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18"/></svg>Archive</a>{/block:IfNotShowArchiveLink}
         {block:AskEnabled}<a class="nav-link" href="/ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v12H8l-4 4z"/><path d="M8 9h8m-8 4h5"/></svg>{AskLabel}</a>{/block:AskEnabled}                
       </nav>
-      {block:IfShowSearch}<form class="search-form" action="/search" method="get" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input type="search" name="q" value="{SearchQuery}" placeholder="Search this blog…" aria-label="Search this blog"></form>{/block:IfShowSearch}
+      {block:IfNotShowSearch}<form class="search-form" action="/search" method="get" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input type="search" name="q" value="{SearchQuery}" placeholder="Search this blog…" aria-label="Search this blog"></form>{/block:IfNotShowSearch}
       <div class="sidebar-bottom">
         <div class="accent-rule"></div>
-        {block:IfShowSidebarCredit}<p class="sidebar-note">A modern, responsive Tumblr theme by Neeraj Mourya.</p><a class="sidebar-credit" href="https://digitobit.com" target="_blank" rel="noopener noreferrer">Digitobit.com ↗</a>{/block:IfShowSidebarCredit}
+        {block:IfNotShowSidebarCredit}<p class="sidebar-note">A modern, responsive Tumblr theme by Neeraj Mourya.</p><a class="sidebar-credit" href="https://digitobit.com" target="_blank" rel="noopener noreferrer">Digitobit.com ↗</a>{/block:IfNotShowSidebarCredit}
         <div class="theme-control">
           <span class="theme-control-label" id="theme-mode-label">Appearance</span>
           <div class="theme-control-actions">
@@ -796,22 +797,22 @@
         <h2 class="profile-title">{Title}</h2>
         <p class="profile-role">{text:Profile Role}</p>
         {block:Description}<p class="profile-description">{Description}</p>{/block:Description}
-        {block:IfShowSocialLinks}<div class="social-links" aria-label="Social links">
+        {block:IfNotShowSocialLinks}<div class="social-links" aria-label="Social links">
           {block:IfFacebookURL}<a class="social-link" href="{text:Facebook URL}" aria-label="Facebook" target="_blank" rel="noopener noreferrer">f</a>{/block:IfFacebookURL}
           {block:IfInstagramURL}<a class="social-link" href="{text:Instagram URL}" aria-label="Instagram" target="_blank" rel="noopener noreferrer">◎</a>{/block:IfInstagramURL}
           {block:IfGitHubURL}<a class="social-link" href="{text:GitHub URL}" aria-label="GitHub" target="_blank" rel="noopener noreferrer">⌘</a>{/block:IfGitHubURL}
           {block:IfYouTubeURL}<a class="social-link" href="{text:YouTube URL}" aria-label="YouTube" target="_blank" rel="noopener noreferrer">▶</a>{/block:IfYouTubeURL}
           {block:IfLinkedInURL}<a class="social-link" href="{text:LinkedIn URL}" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">in</a>{/block:IfLinkedInURL}
-        </div>{/block:IfShowSocialLinks}
+        </div>{/block:IfNotShowSocialLinks}
       </div>
       <nav class="side-nav" aria-label="Mobile primary navigation">
         <a class="nav-link {block:IndexPage}is-current{/block:IndexPage}" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>                
         {block:HasPages}{block:Pages}<a class="nav-link" href="{URL}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><span>{Label}</span></a>{/block:Pages}{/block:HasPages}
-        {block:IfShowArchiveLink}<a class="nav-link" href="/archive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18"/></svg><span>Archive</span></a>{/block:IfShowArchiveLink}
+        {block:IfNotShowArchiveLink}<a class="nav-link" href="/archive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18"/></svg><span>Archive</span></a>{/block:IfNotShowArchiveLink}
         {block:AskEnabled}<a class="nav-link" href="/ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16v12H8l-4 4z"/><path d="M8 9h8m-8 4h5"/></svg><span>{AskLabel}</span></a>{/block:AskEnabled}
       </nav>
-      {block:IfShowSearch}<form class="search-form drawer-search" action="/search" method="get" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input type="search" name="q" value="{SearchQuery}" placeholder="Search this blog…" aria-label="Search this blog"></form>{/block:IfShowSearch}
-      <div class="drawer-credit">{block:IfShowSidebarCredit}<div class="accent-rule"></div><p class="sidebar-note">A modern, responsive Tumblr theme by Neeraj Mourya.</p><a class="sidebar-credit" href="https://digitobit.com" target="_blank" rel="noopener noreferrer">Digitobit.com ↗</a>{/block:IfShowSidebarCredit}
+      {block:IfNotShowSearch}<form class="search-form drawer-search" action="/search" method="get" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input type="search" name="q" value="{SearchQuery}" placeholder="Search this blog…" aria-label="Search this blog"></form>{/block:IfNotShowSearch}
+      <div class="drawer-credit">{block:IfNotShowSidebarCredit}<div class="accent-rule"></div><p class="sidebar-note">A modern, responsive Tumblr theme by Neeraj Mourya.</p><a class="sidebar-credit" href="https://digitobit.com" target="_blank" rel="noopener noreferrer">Digitobit.com ↗</a>{/block:IfNotShowSidebarCredit}
         <div class="theme-control"><span class="theme-control-label">Appearance</span><div class="theme-control-actions"><button class="theme-switch" data-theme-switch type="button" role="switch" aria-checked="false" aria-label="Toggle light and dark appearance"><span class="theme-switch-thumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 15.5A8 8 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z"/></svg></span></button><button class="system-mode" data-system-mode type="button">System</button></div></div>
       </div>
     </aside>
@@ -823,20 +824,20 @@
         <nav class="top-nav" aria-label="Top navigation">
           <a class="{block:IndexPage}is-current{/block:IndexPage}" href="/">Home</a>                    
           {block:HasPages}{block:Pages}<a href="{URL}">{Label}</a>{/block:Pages}{/block:HasPages}
-          {block:IfShowArchiveLink}<a href="/archive">Archive</a>{/block:IfShowArchiveLink}
+          {block:IfNotShowArchiveLink}<a href="/archive">Archive</a>{/block:IfNotShowArchiveLink}
           {block:AskEnabled}<a href="/ask">Contact</a>{/block:AskEnabled}
         </nav>
         <div class="top-actions">
-          {block:IfShowSearch}<button class="icon-button" type="button" aria-label="Open search" aria-expanded="false" aria-controls="desktop-search" data-focus-search><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>{/block:IfShowSearch}
+          {block:IfNotShowSearch}<button class="icon-button" type="button" aria-label="Open search" aria-expanded="false" aria-controls="desktop-search" data-focus-search><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>{/block:IfNotShowSearch}
           <button class="icon-button" type="button" data-theme-switch aria-label="Toggle light and dark appearance" role="switch" aria-checked="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button>
         </div>
-        {block:IfShowSearch}<form class="search-form top-search" id="desktop-search" action="/search" method="get" role="search" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input type="search" name="q" value="{SearchQuery}" placeholder="Search this blog…" aria-label="Search this blog"></form>{/block:IfShowSearch}
+        {block:IfNotShowSearch}<form class="search-form top-search" id="desktop-search" action="/search" method="get" role="search" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input type="search" name="q" value="{SearchQuery}" placeholder="Search this blog…" aria-label="Search this blog"></form>{/block:IfNotShowSearch}
       </header>
       <header class="mobile-topbar">
         <button class="icon-button sidebar-toggle" data-sidebar-toggle type="button" aria-label="Open sidebar" aria-controls="blog-sidebar mobile-drawer" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h18v14H3zM9 5v14"/></svg></button>
         <a class="mobile-blog-identity" href="/" aria-label="{Title} home">{block:ShowAvatar}<img class="mobile-blog-avatar" src="{PortraitURL-64}" alt="">{/block:ShowAvatar}<span class="mobile-blog-title">{Title}</span></a>
         <div class="mobile-top-actions">
-          {block:IfShowSearch}<button class="icon-button" type="button" aria-label="Focus search" data-focus-search><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>{/block:IfShowSearch}
+          {block:IfNotShowSearch}<button class="icon-button" type="button" aria-label="Focus search" data-focus-search><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>{/block:IfNotShowSearch}
           <button class="icon-button" type="button" data-theme-switch aria-label="Toggle light and dark appearance" role="switch" aria-checked="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button>
         </div>
       </header>
@@ -967,11 +968,11 @@
 
             {block:Date}
             <div class="post-actions">
-               {block:IfShowLikeButton}<span class="post-action native-tumblr-action like-control" title="Like this post" aria-label="Like this post">{LikeButton size="20" color="white"}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/></svg></span>{/block:IfShowLikeButton}
-               {block:IfShowReblogButton}<a class="post-action native-tumblr-action reblog-control" href="{ReblogURL}" target="_blank" rel="noopener noreferrer" title="Reblog this post" aria-label="Reblog this post"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 3 4 4-4 4"/><path d="M3 11V9a2 2 0 0 1 2-2h16"/><path d="m7 21-4-4 4-4"/><path d="M21 13v2a2 2 0 0 1-2 2H3"/></svg></a>{/block:IfShowReblogButton}
+               {block:IfNotShowLikeButton}<span class="post-action native-tumblr-action like-control" title="Like this post" aria-label="Like this post">{LikeButton size="20" color="white"}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/></svg></span>{/block:IfNotShowLikeButton}
+               {block:IfNotShowReblogButton}<a class="post-action native-tumblr-action reblog-control" href="{ReblogURL}" target="_blank" rel="noopener noreferrer" title="Reblog this post" aria-label="Reblog this post"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 3 4 4-4 4"/><path d="M3 11V9a2 2 0 0 1 2-2h16"/><path d="m7 21-4-4 4-4"/><path d="M21 13v2a2 2 0 0 1-2 2H3"/></svg></a>{/block:IfNotShowReblogButton}
               <a class="post-action" data-comment-link href="{Permalink}#disqus_thread" title="View comments" aria-label="View comments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg></a>
-              {block:IfShowPostDates}<a class="post-action post-date-meta" href="{Permalink}" title="Published {Month} {DayOfMonth}, {Year}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><time datetime="{Year}-{MonthNumberWithZero}-{DayOfMonthWithZero}">{ShortMonth} {DayOfMonth}, {Year}</time></a>{/block:IfShowPostDates}
-              {block:IfShowNotesCount}<a class="post-action notes" href="{Permalink}#notes" aria-label="{NoteCountWithLabel}">{NoteCountWithLabel}</a>{/block:IfShowNotesCount}
+              {block:IfNotShowPostDates}<a class="post-action post-date-meta" href="{Permalink}" title="Published {Month} {DayOfMonth}, {Year}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><time datetime="{Year}-{MonthNumberWithZero}-{DayOfMonthWithZero}">{ShortMonth} {DayOfMonth}, {Year}</time></a>{/block:IfNotShowPostDates}
+              {block:IfNotShowNotesCount}<a class="post-action notes" href="{Permalink}#notes" aria-label="{NoteCountWithLabel}">{NoteCountWithLabel}</a>{/block:IfNotShowNotesCount}
               <a class="post-action bookmark" href="{Permalink}" aria-label="Open permalink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4.8A1.8 1.8 0 0 1 7.8 3h8.4A1.8 1.8 0 0 1 18 4.8V21l-6-4-6 4z"/></svg></a>
                <div class="post-share">
                  <button class="share-trigger" type="button" aria-label="Share this post" aria-haspopup="true" aria-expanded="false" title="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button>
@@ -987,7 +988,7 @@
                </div>
             </div>
             {/block:Date}
-            {block:IfShowPostTags}{block:HasTags}<div class="post-tags" aria-label="Post tags">{block:Tags}<a class="post-tag" href="{TagURL}">#{Tag}</a>{/block:Tags}</div>{/block:HasTags}{/block:IfShowPostTags}
+            {block:IfNotShowPostTags}{block:HasTags}<div class="post-tags" aria-label="Post tags">{block:Tags}<a class="post-tag" href="{TagURL}">#{Tag}</a>{/block:Tags}</div>{/block:HasTags}{/block:IfNotShowPostTags}
           </article>
           {/block:Posts}
         </section>
