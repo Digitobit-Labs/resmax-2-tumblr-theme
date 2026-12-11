@@ -323,6 +323,7 @@
     .audio_container { width: 100%; min-height: 80px; overflow: hidden; }
     .audio_container iframe { display: block; max-width: 100%; }
     .audio_container audio { width: 100%; }
+    .resmax-audio-native { display:none !important; }
     .link-title { display: block; }
     .link-thumbnail { display: block; width: 100%; height: auto; margin-bottom: 12px; border-radius: 7px; }
     .link-host, .link-author { margin-top: 8px; color: var(--muted); font-size: 11px; }
@@ -1059,6 +1060,18 @@
     </main>
   </div>
 
+  <template id="resmax-audio-player-template">
+    <div class="resmax-audio-player" data-audio-player>
+      <button class="audio-play" type="button" data-audio-play aria-label="Play audio"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+      <div class="audio-track">
+        <div class="audio-track-name">Audio track</div>
+        <div class="audio-track-meta"><span data-audio-current>0:00</span><span data-audio-duration>0:00</span></div>
+        <input class="audio-progress" data-audio-progress type="range" min="0" max="1000" value="0" aria-label="Seek audio">
+      </div>
+      <button class="audio-volume" type="button" data-audio-mute aria-label="Mute audio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12"/></svg></button>
+    </div>
+  </template>
+
   <script>
   (function () {
     'use strict';
@@ -1204,22 +1217,17 @@
     window.addEventListener('resize', syncSidebarToggle, { passive: true });
     syncSidebarToggle();
 
-    /* Upgrade Tumblr's native audio element with theme-colored controls. */
-    document.querySelectorAll('[data-audio-player]').forEach(function (player) {
-      var audio = player.querySelector('audio') || player.parentNode.querySelector('[data-audio-fallback] audio');
+    /* Upgrade Tumblr's legacy and NPF audio elements with theme-colored controls. */
+    function bindAudioControls(player, audio, fallback) {
       var play = player.querySelector('[data-audio-play]');
       var mute = player.querySelector('[data-audio-mute]');
       var progress = player.querySelector('[data-audio-progress]');
       var current = player.querySelector('[data-audio-current]');
       var duration = player.querySelector('[data-audio-duration]');
-      var fallback = player.parentNode.querySelector('[data-audio-fallback]');
-      if (!audio || !play || !progress) return;
-      if (!audio) {
-        player.hidden = true;
-        return;
-      }
+      if (!audio || !play || !progress) { player.hidden = true; return; }
       audio.controls = false;
       audio.removeAttribute('controls');
+      audio.classList.add('resmax-audio-native');
       player.hidden = false;
       if (fallback) fallback.hidden = true;
       function clock(value) { if (!isFinite(value)) return '0:00'; var m=Math.floor(value/60), s=Math.floor(value%60); return m+':'+(s<10?'0':'')+s; }
@@ -1233,10 +1241,26 @@
       }
       play.addEventListener('click',function(){ if(audio.paused) audio.play().catch(function(){}); else audio.pause(); });
       audio.addEventListener('play',paint); audio.addEventListener('pause',paint); audio.addEventListener('timeupdate',paint); audio.addEventListener('loadedmetadata',paint); audio.addEventListener('ended',paint);
-      audio.addEventListener('error',function(){ audio.controls=true; audio.setAttribute('controls','controls'); player.hidden=true; if(fallback) fallback.hidden=false; });
+      audio.addEventListener('error',function(){ audio.controls=true; audio.setAttribute('controls','controls'); audio.classList.remove('resmax-audio-native'); player.hidden=true; if(fallback) fallback.hidden=false; });
       progress.addEventListener('input',function(){ if(audio.duration) audio.currentTime=(Number(progress.value)/1000)*audio.duration; });
       if(mute) mute.addEventListener('click',function(){audio.muted=!audio.muted;mute.setAttribute('aria-label',audio.muted?'Unmute audio':'Mute audio');mute.style.color=audio.muted?'var(--accent)':'var(--muted)';});
       paint();
+    }
+    document.querySelectorAll('[data-audio-player]').forEach(function (player) {
+      var fallback = player.parentNode.querySelector('[data-audio-fallback]');
+      var audio = player.querySelector('audio') || (fallback && fallback.querySelector('audio'));
+      bindAudioControls(player, audio, fallback);
+    });
+    document.querySelectorAll('.post-card audio').forEach(function (audio) {
+      if (audio.closest('[data-audio-player], [data-audio-fallback]')) return;
+      var template = document.getElementById('resmax-audio-player-template');
+      if (!template || !template.content) return;
+      var player = template.content.firstElementChild.cloneNode(true);
+      var title = audio.closest('figure') && audio.closest('figure').querySelector('.audio-details .title');
+      var titleNode = player.querySelector('.audio-track-name');
+      if (title && title.textContent.trim()) titleNode.textContent = title.textContent.trim();
+      audio.parentNode.insertBefore(player, audio);
+      bindAudioControls(player, audio, null);
     });
 
     /* Disqus comments: load only on a post permalink and only when configured. */
