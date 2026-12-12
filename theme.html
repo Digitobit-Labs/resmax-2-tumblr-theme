@@ -436,6 +436,29 @@
       padding: 13px 15px 12px;
     }
     .post-body blockquote { margin: 12px 0; padding-left: 14px; border-left: 2px solid var(--accent); }
+    /* Tumblr renders NPF quote/chat blocks inside {Body} on text posts. */
+    .post-body [class~="npf_quote"], .npf-content [class~="npf_quote"] {
+      display: block;
+      margin: 14px 0;
+      padding: 10px 14px;
+      border-left: 3px solid var(--accent);
+      color: var(--text);
+      font: italic 21px/1.4 var(--font-display);
+    }
+    .post-body p[class~="npf_quote"] { margin-bottom: 14px; }
+    .post-body [class~="npf_chat"], .npf-content [class~="npf_chat"] {
+      display: block;
+      margin: 0;
+      padding: 5px 10px;
+      border-left: 2px solid var(--line);
+      color: var(--text);
+      font: 13px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      white-space: pre-wrap;
+    }
+    .post-body [class~="npf_chat"] + [class~="npf_chat"],
+    .npf-content [class~="npf_chat"] + [class~="npf_chat"] { margin-top: 4px; }
+    .post-body [class~="npf_chat"] strong, .post-body [class~="npf_chat"] b,
+    .npf-content [class~="npf_chat"] strong, .npf-content [class~="npf_chat"] b { color: var(--accent); }
     .post-actions { display: flex; align-items: center; gap: 13px; padding: 0 14px 13px; color: var(--muted); }
     .post-action { display: inline-flex; align-items: center; gap: 6px; min-height: 22px; padding: 0; border: 0; background: transparent; color: inherit; font-size: 11px; cursor: pointer; }
     .post-action svg { width: 17px; height: 17px; }
