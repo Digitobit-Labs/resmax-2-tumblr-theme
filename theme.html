@@ -40,7 +40,8 @@
   <meta name="color:Light Text" content="#202127">
   <meta name="color:Dark Overlay Color" content="#101114">
   <meta name="color:Light Overlay Color" content="#f4f3f0">
-  <meta name="image:Background Image" content="">
+  <meta name="image:Light Theme Background Image" content="">
+  <meta name="image:Dark Theme Background Image" content="">
   <meta name="text:Facebook URL" content="">
   <meta name="text:Instagram URL" content="">
   <meta name="text:YouTube URL" content="">
@@ -117,6 +118,7 @@
       --light-overlay-color: {color:Light Overlay Color};
       --glass-overlay-color: var(--dark-overlay-color);
       --page-image-overlay-fallback: rgba(16,17,20,.2);
+      --page-background-image: url('{image:Dark Theme Background Image}');
       --background-image-blur: {select:Background Image Blur};
       --background-overlay-opacity: {select:Background Overlay Opacity};
       --glass-blur: {select:Glass Blur};
@@ -149,6 +151,7 @@
     }
     html[data-theme="light"] {
       color-scheme: light;
+      --page-background-image: url('{image:Light Theme Background Image}');
       --bg: {color:Light Background};
       --surface: {color:Light Surface};
       --surface-raised: #f9f8f6;
@@ -166,6 +169,7 @@
     }
     @media (prefers-color-scheme: light) {
       html:not([data-theme="dark"]) {
+        --page-background-image: url('{image:Light Theme Background Image}');
         --bg: {color:Light Background};
         --surface: {color:Light Surface};
         --surface-raised: #f9f8f6;
@@ -218,14 +222,14 @@
     body.has-background-image::before {
       position: fixed; z-index: 0; inset: -36px; content: '';
       background-color: var(--bg);
-      background-image: linear-gradient(var(--page-image-overlay-fallback), var(--page-image-overlay-fallback)), url('{image:Background Image}');
+      background-image: linear-gradient(var(--page-image-overlay-fallback), var(--page-image-overlay-fallback)), var(--page-background-image);
       background-position: center; background-size: cover; background-repeat: no-repeat;
       filter: blur(var(--background-image-blur)); pointer-events: none;
     }
     body.has-background-image .site-shell { position: relative; z-index: 1; }
     @supports (background-color: color-mix(in srgb, #000 10%, transparent)) {
       body.has-background-image { --page-image-overlay: color-mix(in srgb, var(--glass-overlay-color) var(--background-overlay-opacity), transparent); }
-      body.has-background-image::before { background-image: linear-gradient(var(--page-image-overlay), var(--page-image-overlay)), url('{image:Background Image}'); }
+      body.has-background-image::before { background-image: linear-gradient(var(--page-image-overlay), var(--page-image-overlay)), var(--page-background-image); }
       body.has-background-image { --glass-panel-bg: color-mix(in srgb, var(--glass-overlay-color) calc(100% - var(--glass-transparency)), transparent); --header-panel-bg: var(--glass-panel-bg); --sidebar-panel-bg: var(--glass-panel-bg); }
     }
     .sidebar {
@@ -839,7 +843,7 @@
 
   </style>
 </head>
-<body class="{block:PermalinkPage}permalink-page{/block:PermalinkPage}{block:TagPage} tag-page{/block:TagPage}{block:IfBackgroundImageImage} has-background-image{/block:IfBackgroundImageImage}" data-disqus-shortname="{text:Disqus Shortname}" data-ga-measurement-id="{text:Google Analytics ID}">
+<body class="{block:PermalinkPage}permalink-page{/block:PermalinkPage}{block:TagPage} tag-page{/block:TagPage}{block:IfLightThemeBackgroundImageImage} has-background-image{/block:IfLightThemeBackgroundImageImage}{block:IfDarkThemeBackgroundImageImage} has-background-image{/block:IfDarkThemeBackgroundImageImage}" data-disqus-shortname="{text:Disqus Shortname}" data-ga-measurement-id="{text:Google Analytics ID}">
   <a class="skip-link" href="#main-content">Skip to content</a>
   <div class="site-shell">
     <!-- Desktop sidebar -->
