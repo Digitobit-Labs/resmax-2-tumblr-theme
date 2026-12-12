@@ -156,6 +156,6 @@ and includes the blog's RSS link.
 
 ## License
 
-No license has been specified yet. Unless a license is added to this
-repository, all rights are reserved by the respective copyright holder.
-Please contact the project owner before redistributing or reusing the theme.
+Resmax 2.0 is released under the [MIT License](LICENSE). You may use,
+copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+of the theme, subject to the license terms.
